@@ -16,16 +16,34 @@ import PageHeader from '../../components/PageHeader'
 import BusinessIcon from '@mui/icons-material/Business'
 import EditIcon from '@mui/icons-material/Edit'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import { useFormik } from 'formik'
+import { updateEmpresaSchema } from '../../validations/empresas'
 
 export default function EmpresaForm() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
-  const [empresaInfo, setEmpresaInfo] = useState({
-    nombre: '',
-    direccion: '',
-    telefono: '',
-    correo: ''
+
+  const formik = useFormik({
+    initialValues: {
+      nombre: '',
+      direccion: '',
+      telefono: '',
+      correo: ''
+    },
+    validationSchema: updateEmpresaSchema,
+    enableReinitialize: true,
+    onSubmit: async (values) => {
+      setLoading(true)
+      try {
+        await api.put(`/empresas/${id}`, values)
+        toast.success('Información de la empresa actualizada')
+      } catch (error) {
+        // El error ya se maneja en el interceptor
+      } finally {
+        setLoading(false)
+      }
+    },
   })
 
   useEffect(() => {
@@ -33,39 +51,18 @@ export default function EmpresaForm() {
     ;(async () => {
       try {
         const { data } = await api.get(`/empresas/${id}`)
-        setEmpresaInfo({
+        const empresaData = {
           nombre: data.nombre || '',
           direccion: data.direccion || '',
           telefono: data.telefono || '',
           correo: data.correo || ''
-        })
+        }
+        formik.setValues(empresaData)
       } catch (error) {
         toast.error('Error al cargar empresa')
       }
     })()
   }, [id])
-
-  const onUpdateEmpresa = async () => {
-    if (!empresaInfo.nombre || !empresaInfo.direccion || !empresaInfo.telefono || !empresaInfo.correo) {
-      toast.error('Por favor completa todos los campos')
-      return
-    }
-
-    setLoading(true)
-    try {
-      await api.put(`/empresas/${id}`, {
-        nombre: empresaInfo.nombre,
-        direccion: empresaInfo.direccion,
-        telefono: empresaInfo.telefono,
-        correo: empresaInfo.correo
-      })
-      toast.success('Información de la empresa actualizada')
-    } catch (error) {
-      // El error ya se maneja en el interceptor
-    } finally {
-      setLoading(false)
-    }
-  }
 
   return (
     <Stack spacing={3}>
@@ -128,8 +125,12 @@ export default function EmpresaForm() {
             <Stack direction="row" spacing={2} flexWrap="wrap">
               <TextField
                 label="Nombre"
-                value={empresaInfo.nombre}
-                onChange={e => setEmpresaInfo({ ...empresaInfo, nombre: e.target.value })}
+                name="nombre"
+                value={formik.values.nombre}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.touched.nombre && Boolean(formik.errors.nombre)}
+                helperText={formik.touched.nombre && formik.errors.nombre}
                 inputProps={{ "data-testid": "input-empresa-nombre" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -138,8 +139,12 @@ export default function EmpresaForm() {
               />
               <TextField
                 label="Dirección"
-                value={empresaInfo.direccion}
-                onChange={e => setEmpresaInfo({ ...empresaInfo, direccion: e.target.value })}
+                name="direccion"
+                value={formik.values.direccion}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.touched.direccion && Boolean(formik.errors.direccion)}
+                helperText={formik.touched.direccion && formik.errors.direccion}
                 inputProps={{ "data-testid": "input-empresa-direccion" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -150,8 +155,12 @@ export default function EmpresaForm() {
             <Stack direction="row" spacing={2} flexWrap="wrap">
               <TextField
                 label="Teléfono"
-                value={empresaInfo.telefono}
-                onChange={e => setEmpresaInfo({ ...empresaInfo, telefono: e.target.value })}
+                name="telefono"
+                value={formik.values.telefono}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.touched.telefono && Boolean(formik.errors.telefono)}
+                helperText={formik.touched.telefono && formik.errors.telefono}
                 inputProps={{ "data-testid": "input-empresa-telefono" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -160,9 +169,13 @@ export default function EmpresaForm() {
               />
               <TextField
                 label="Correo"
+                name="correo"
                 type="email"
-                value={empresaInfo.correo}
-                onChange={e => setEmpresaInfo({ ...empresaInfo, correo: e.target.value })}
+                value={formik.values.correo}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.touched.correo && Boolean(formik.errors.correo)}
+                helperText={formik.touched.correo && formik.errors.correo}
                 inputProps={{ "data-testid": "input-empresa-correo" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -190,8 +203,8 @@ export default function EmpresaForm() {
               <Button
                 variant="contained"
                 data-testid="button-empresa-guardar"
-                onClick={onUpdateEmpresa}
-                disabled={loading}
+                onClick={formik.handleSubmit}
+                disabled={loading || formik.isSubmitting}
                 startIcon={<EditIcon />}
                 sx={{ 
                   minWidth: 180,

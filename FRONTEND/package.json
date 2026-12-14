@@ -12,17 +12,21 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fdograph/rut-utilities": "^1.4.0",
     "@mui/icons-material": "^7.3.4",
     "@mui/material": "^7.3.4",
     "@mui/x-charts": "^8.18.0",
     "axios": "^1.13.1",
+    "formik": "^2.4.9",
     "jwt-decode": "^4.0.0",
     "material-react-table": "^3.2.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-dropzone": "^14.3.8",
     "react-hook-form": "^7.65.0",
     "react-router-dom": "^7.9.5",
-    "sonner": "^1.7.1"
+    "sonner": "^1.7.1",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",

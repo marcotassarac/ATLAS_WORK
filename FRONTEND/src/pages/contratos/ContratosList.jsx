@@ -100,14 +100,12 @@ export default function ContratosList() {
               iconPosition="start"
               className="!min-h-[auto] !h-auto !pt-4"
             />
-            {role === "administrador" && (
-              <Tab
-                label="Crear Contrato"
-                icon={<AddIcon />}
-                iconPosition="start"
-                className="!min-h-[auto] !h-auto !pt-4"
-              />
-            )}
+            <Tab
+              label="Crear Contrato"
+              icon={<AddIcon />}
+              iconPosition="start"
+              className="!min-h-[auto] !h-auto !pt-4"
+            />
           </Tabs>
         </Box>
 
@@ -122,7 +120,7 @@ export default function ContratosList() {
         )}
 
         {/* Pestaña: Crear Contrato */}
-        {tabValue === 1 && role === "administrador" && (
+        {tabValue === 1 && (
           <ContratosTabCreate onSuccess={handleCreateSuccess} onLoad={load} />
         )}
       </Card>

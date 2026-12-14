@@ -16,7 +16,6 @@ function getUserFromAuthHeader(req) {
   }
 }
 
-// Registrar log manualmente
 router.post("/", async (req, res) => {
   const { accion, detalles } = req.body;
   try {
@@ -33,10 +32,24 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Listar logs
 router.get("/", async (req, res) => {
   try {
-    const result = await pool.query("SELECT * FROM auditoria ORDER BY id DESC");
+    const authUser = getUserFromAuthHeader(req);
+    if (!authUser || !authUser.empresaId) {
+      return res.status(401).json({
+        error: "No autorizado",
+        glosa: "Token inválido o sin empresa asociada",
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT a.* FROM auditoria a
+       INNER JOIN usuarios u ON u.nombre_usuario = a.usuario_id
+       INNER JOIN empresa_usuarios eu ON eu.usuario_id = u.id
+       WHERE eu.empresa_id = $1
+       ORDER BY a.id DESC`,
+      [authUser.empresaId]
+    );
     res.json(result.rows);
   } catch (err) {
     console.error(err);

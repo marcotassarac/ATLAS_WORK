@@ -1,7 +1,6 @@
 const express = require('express');
 const { pool } = require('../db');
 const jwt = require('jsonwebtoken');
-
 const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'inseguro';
 
@@ -16,7 +15,6 @@ function getUserFromAuthHeader(req) {
   }
 }
 
-// Crear rol
 router.post('/', async (req, res) => {
   const { nombre } = req.body;
   try {
@@ -35,7 +33,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Listar roles
 router.get('/', async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM roles ORDER BY id DESC');
@@ -46,7 +43,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Obtener rol por id
 router.get('/:id', async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM roles WHERE id=$1', [req.params.id]);
@@ -58,7 +54,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Actualizar rol
 router.put('/:id', async (req, res) => {
   const { nombre } = req.body;
   try {
@@ -78,7 +73,6 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// Eliminar rol
 router.delete('/:id', async (req, res) => {
   try {
     const result = await pool.query('DELETE FROM roles WHERE id=$1 RETURNING *', [req.params.id]);

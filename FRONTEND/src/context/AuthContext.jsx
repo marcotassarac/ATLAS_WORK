@@ -11,10 +11,16 @@ export default function AuthProvider({ children }) {
     const u = localStorage.getItem("user");
     return u ? JSON.parse(u) : null;
   });
-  const [role, setRole] = useState(
-    () => localStorage.getItem("role") || "administrador"
-  );
   const [loading, setLoading] = useState(false);
+
+  // Obtener el rol del usuario desde el token decodificado
+  const role = useMemo(() => {
+    if (user?.rolNombre) {
+      return user.rolNombre;
+    }
+    // Fallback para compatibilidad
+    return user?.rolId === 1 ? "administrador" : "editor";
+  }, [user]);
 
   useEffect(() => {
     setAuthToken(token);
@@ -31,27 +37,23 @@ export default function AuthProvider({ children }) {
       setToken(newToken);
       localStorage.setItem("token", newToken);
       setAuthToken(newToken);
-      
+
       // Decodificar el token JWT usando jwt-decode
       let decodedToken = null;
       try {
         decodedToken = jwtDecode(newToken);
       } catch (error) {
-        console.error('Error al decodificar JWT:', error);
+        console.error("Error al decodificar JWT:", error);
       }
-      
+
       // Crear objeto user con nombre_usuario y todo el contenido descifrado del token
       const userData = {
         nombre_usuario,
-        ...(decodedToken || {})
+        ...(decodedToken || {}),
       };
-      
+
       setUser(userData);
       localStorage.setItem("user", JSON.stringify(userData));
-      // Si el backend provee rol, léelo; por ahora mantenemos localStorage
-      const r = localStorage.getItem("role") || "administrador";
-      setRole(r);
-      localStorage.setItem("role", r);
     } finally {
       setLoading(false);
     }
@@ -62,10 +64,11 @@ export default function AuthProvider({ children }) {
     setUser(null);
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    // No eliminamos "role" porque ya no se guarda en localStorage
   };
 
   const value = useMemo(
-    () => ({ token, user, role, setRole, loading, login, logout }),
+    () => ({ token, user, role, loading, login, logout }),
     [token, user, role, loading]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

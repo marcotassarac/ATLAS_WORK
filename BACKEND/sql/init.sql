@@ -59,13 +59,19 @@ create table contratos (
   descripcion text,
   fecha_inicio date not null,
   fecha_fin date not null,
+  share_token text unique,
+  share_password_hash text,
+  share_enabled boolean default false,
   created_at timestamp with time zone default now()
 );
+
+create index idx_contratos_share_token on contratos(share_token) where share_token is not null;
 
 create table documentos_contrato (
   id bigint primary key generated always as identity,
   contract_id bigint references contratos (id),
   document bytea not null,
+  nombre_archivo text,
   created_at timestamp with time zone default now()
 );
 

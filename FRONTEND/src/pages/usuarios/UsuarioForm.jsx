@@ -10,6 +10,10 @@ import {
   TextField,
   Typography,
   Box,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
 } from "@mui/material";
 import { toast } from "sonner";
 import PageHeader from "../../components/PageHeader";
@@ -17,78 +21,90 @@ import PersonIcon from "@mui/icons-material/Person";
 import EditIcon from "@mui/icons-material/Edit";
 import LockIcon from "@mui/icons-material/Lock";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useFormik } from "formik";
+import { updateUsuarioSchema, updatePasswordSchema } from "../../validations/users";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function UsuarioForm() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [usuarioInfo, setUsuarioInfo] = useState({
-    nombre_usuario: "",
-    correo: "",
+  const [roles, setRoles] = useState([]);
+  const [esUnicoAdministrador, setEsUnicoAdministrador] = useState(false);
+  
+  // Verificar si el usuario editado es el mismo que el de la sesión
+  const esUsuarioActual = user?.usuarioId && id && Number(user.usuarioId) === Number(id);
+
+  const usuarioFormik = useFormik({
+    initialValues: {
+      nombre_usuario: "",
+      correo: "",
+      rol_id: "",
+    },
+    validationSchema: updateUsuarioSchema,
+    enableReinitialize: true,
+    onSubmit: async (values) => {
+      setLoading(true);
+      try {
+        await api.put(`/usuarios/${id}`, {
+          correo: values.correo,
+          rol_id: values.rol_id ? Number(values.rol_id) : undefined,
+        });
+        toast.success("Información del usuario actualizada");
+      } catch {
+        // El error ya se maneja en el interceptor
+      } finally {
+        setLoading(false);
+      }
+    },
   });
-  const [passwordForm, setPasswordForm] = useState({
-    contrasena_hash: "",
-    confirmar_contrasena: "",
+
+  const passwordFormik = useFormik({
+    initialValues: {
+      contrasena_hash: "",
+      confirmar_contrasena: "",
+    },
+    validationSchema: updatePasswordSchema,
+    onSubmit: async (values) => {
+      setLoading(true);
+      try {
+        await api.put(`/usuarios/${id}`, {
+          contrasena_hash: values.contrasena_hash,
+        });
+        toast.success("Contraseña actualizada");
+        passwordFormik.resetForm();
+      } catch {
+        // El error ya se maneja en el interceptor
+      } finally {
+        setLoading(false);
+      }
+    },
   });
 
   useEffect(() => {
     if (!id) return;
     (async () => {
       try {
+        // Cargar roles disponibles
+        const rolesResponse = await api.get("/roles");
+        setRoles(rolesResponse.data || []);
+        
+        // Cargar información del usuario
         const { data } = await api.get(`/usuarios/${id}`);
-        setUsuarioInfo({
+        const usuarioData = {
           nombre_usuario: data.nombre_usuario || "",
           correo: data.correo || "",
-        });
-      } catch (error) {
+          rol_id: data.rol_id || "",
+        };
+        setEsUnicoAdministrador(data.es_unico_administrador || false);
+        usuarioFormik.setValues(usuarioData);
+      } catch {
         toast.error("Error al cargar usuario");
       }
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
-
-  const onUpdateUsuario = async () => {
-    if (!usuarioInfo.correo) {
-      toast.error("Por favor completa el campo de correo");
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await api.put(`/usuarios/${id}`, {
-        correo: usuarioInfo.correo,
-      });
-      toast.success("Información del usuario actualizada");
-    } catch (error) {
-      // El error ya se maneja en el interceptor
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const onUpdatePassword = async () => {
-    if (!passwordForm.contrasena_hash || !passwordForm.confirmar_contrasena) {
-      toast.error("Por favor completa ambos campos de contraseña");
-      return;
-    }
-
-    if (passwordForm.contrasena_hash !== passwordForm.confirmar_contrasena) {
-      toast.error("Las contraseñas no coinciden");
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await api.put(`/usuarios/${id}`, {
-        contrasena_hash: passwordForm.contrasena_hash,
-      });
-      toast.success("Contraseña actualizada");
-      setPasswordForm({ contrasena_hash: "", confirmar_contrasena: "" });
-    } catch (error) {
-      // El error ya se maneja en el interceptor
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <Stack spacing={3}>
@@ -156,22 +172,23 @@ export default function UsuarioForm() {
             <Stack direction="row" spacing={2} flexWrap="wrap">
               <TextField
                 label="Nombre de usuario"
-                value={usuarioInfo.nombre_usuario}
-                InputProps={{
-                  readOnly: true,
-                }}
+                value={usuarioFormik.values.nombre_usuario}
                 inputProps={{ "data-testid": "input-usuario-nombre" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
                 fullWidth
+                readOnly
+                disabled
               />
               <TextField
                 label="Correo electrónico"
+                name="correo"
                 type="email"
-                value={usuarioInfo.correo}
-                onChange={(e) =>
-                  setUsuarioInfo({ ...usuarioInfo, correo: e.target.value })
-                }
+                value={usuarioFormik.values.correo}
+                onChange={usuarioFormik.handleChange}
+                onBlur={usuarioFormik.handleBlur}
+                error={usuarioFormik.touched.correo && Boolean(usuarioFormik.errors.correo)}
+                helperText={usuarioFormik.touched.correo && usuarioFormik.errors.correo}
                 inputProps={{ "data-testid": "input-usuario-correo" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -179,6 +196,34 @@ export default function UsuarioForm() {
                 required
               />
             </Stack>
+            <FormControl sx={{ minWidth: 200 }} fullWidth>
+              <InputLabel>Rol</InputLabel>
+              <Select
+                name="rol_id"
+                value={usuarioFormik.values.rol_id || ""}
+                label="Rol"
+                onChange={usuarioFormik.handleChange}
+                onBlur={usuarioFormik.handleBlur}
+                disabled={esUnicoAdministrador || esUsuarioActual}
+                inputProps={{ "data-testid": "select-usuario-rol" }}
+              >
+                {roles.map((rol) => (
+                  <MenuItem key={rol.id} value={rol.id}>
+                    {rol.nombre}
+                  </MenuItem>
+                ))}
+              </Select>
+              {esUnicoAdministrador && (
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, ml: 1.75 }}>
+                  No se puede cambiar el rol del único administrador de la empresa
+                </Typography>
+              )}
+              {esUsuarioActual && !esUnicoAdministrador && (
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, ml: 1.75 }}>
+                  No puedes cambiar tu propio rol
+                </Typography>
+              )}
+            </FormControl>
             <Divider sx={{ my: 1 }} />
             <Stack direction="row" spacing={2} justifyContent="flex-end">
               <Button
@@ -199,8 +244,8 @@ export default function UsuarioForm() {
               <Button
                 variant="contained"
                 data-testid="button-usuario-actualizar"
-                onClick={onUpdateUsuario}
-                disabled={loading}
+                onClick={usuarioFormik.handleSubmit}
+                disabled={loading || usuarioFormik.isSubmitting}
                 startIcon={<EditIcon />}
                 sx={{
                   minWidth: 180,
@@ -236,14 +281,13 @@ export default function UsuarioForm() {
             <Stack direction="row" spacing={2} flexWrap="wrap">
               <TextField
                 label="Nueva contraseña"
+                name="contrasena_hash"
                 type="password"
-                value={passwordForm.contrasena_hash}
-                onChange={(e) =>
-                  setPasswordForm({
-                    ...passwordForm,
-                    contrasena_hash: e.target.value,
-                  })
-                }
+                value={passwordFormik.values.contrasena_hash}
+                onChange={passwordFormik.handleChange}
+                onBlur={passwordFormik.handleBlur}
+                error={passwordFormik.touched.contrasena_hash && Boolean(passwordFormik.errors.contrasena_hash)}
+                helperText={passwordFormik.touched.contrasena_hash && passwordFormik.errors.contrasena_hash}
                 inputProps={{ "data-testid": "input-usuario-password" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -252,14 +296,13 @@ export default function UsuarioForm() {
               />
               <TextField
                 label="Confirmar contraseña"
+                name="confirmar_contrasena"
                 type="password"
-                value={passwordForm.confirmar_contrasena}
-                onChange={(e) =>
-                  setPasswordForm({
-                    ...passwordForm,
-                    confirmar_contrasena: e.target.value,
-                  })
-                }
+                value={passwordFormik.values.confirmar_contrasena}
+                onChange={passwordFormik.handleChange}
+                onBlur={passwordFormik.handleBlur}
+                error={passwordFormik.touched.confirmar_contrasena && Boolean(passwordFormik.errors.confirmar_contrasena)}
+                helperText={passwordFormik.touched.confirmar_contrasena && passwordFormik.errors.confirmar_contrasena}
                 inputProps={{ "data-testid": "input-usuario-confirmar-password" }}
                 sx={{ flex: 1, minWidth: 200 }}
                 variant="outlined"
@@ -272,8 +315,8 @@ export default function UsuarioForm() {
               <Button
                 variant="contained"
                 data-testid="button-usuario-actualizar-password"
-                onClick={onUpdatePassword}
-                disabled={loading}
+                onClick={passwordFormik.handleSubmit}
+                disabled={loading || passwordFormik.isSubmitting}
                 startIcon={<LockIcon />}
                 sx={{
                   minWidth: 180,

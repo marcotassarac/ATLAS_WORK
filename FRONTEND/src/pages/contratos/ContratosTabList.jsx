@@ -32,7 +32,7 @@ export default function ContratosTabList({
   onLoad,
   loading = false,
 }) {
-  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4450";
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4451";
   const navigate = useNavigate();
   const { role } = useAuth();
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
@@ -164,31 +164,6 @@ export default function ContratosTabList({
         ),
       },
       {
-        accessorKey: "archivo",
-        header: "Archivo",
-        size: 150,
-        Cell: ({ row }) => (
-          <MLink
-            href={`${apiUrl}/contratos/${row.original.id}/file`}
-            target="_blank"
-            rel="noreferrer"
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 0.5,
-              textDecoration: "none",
-              "&:hover": {
-                textDecoration: "underline",
-              },
-            }}
-          >
-            <AttachFileIcon fontSize="small" />
-            Ver archivo
-            <OpenInNewIcon fontSize="small" />
-          </MLink>
-        ),
-      },
-      {
         id: "acciones",
         header: "Acciones",
         size: 120,
@@ -197,45 +172,39 @@ export default function ContratosTabList({
         enableColumnActions: false,
         Cell: ({ row }) => (
           <Stack direction="row" spacing={1} justifyContent="flex-end">
-            {role === "administrador" ? (
-              <>
-                <IconButton
-                  color="primary"
-                  size="small"
-                  data-testid={`button-contrato-editar-${row.original.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigate(`/contratos/${row.original.id}/editar`);
-                  }}
-                  sx={{
-                    "&:hover": {
-                      backgroundColor: "rgba(102, 126, 234, 0.1)",
-                    },
-                  }}
-                >
-                  <EditIcon />
-                </IconButton>
-                <IconButton
-                  color="error"
-                  size="small"
-                  data-testid={`button-contrato-eliminar-${row.original.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDeleteClick(row.original.id, row.original.titulo);
-                  }}
-                  sx={{
-                    "&:hover": {
-                      backgroundColor: "rgba(211, 47, 47, 0.1)",
-                    },
-                  }}
-                >
-                  <DeleteIcon />
-                </IconButton>
-              </>
-            ) : (
-              <Typography variant="body2" color="text.secondary">
-                Solo lectura
-              </Typography>
+            <IconButton
+              color="primary"
+              size="small"
+              data-testid={`button-contrato-editar-${row.original.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/contratos/${row.original.id}/editar`);
+              }}
+              sx={{
+                "&:hover": {
+                  backgroundColor: "rgba(102, 126, 234, 0.1)",
+                },
+              }}
+            >
+              <EditIcon />
+            </IconButton>
+            {role === "administrador" && (
+              <IconButton
+                color="error"
+                size="small"
+                data-testid={`button-contrato-eliminar-${row.original.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDeleteClick(row.original.id, row.original.titulo);
+                }}
+                sx={{
+                  "&:hover": {
+                    backgroundColor: "rgba(211, 47, 47, 0.1)",
+                  },
+                }}
+              >
+                <DeleteIcon />
+              </IconButton>
             )}
           </Stack>
         ),

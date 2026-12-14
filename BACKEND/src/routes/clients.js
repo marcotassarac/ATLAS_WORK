@@ -1,12 +1,10 @@
 const express = require("express");
 const { pool } = require("../db");
 const jwt = require("jsonwebtoken");
-
+const validate = require("../middleware/validate");
+const { clienteSchema } = require("../validations/clients");
 const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
-
-// Función helper para simular latencia
-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 function getUserFromAuthHeader(req) {
   const auth = req.headers.authorization || "";
@@ -19,8 +17,7 @@ function getUserFromAuthHeader(req) {
   }
 }
 
-// Crear cliente (empresa)
-router.post("/", async (req, res) => {
+router.post("/", validate(clienteSchema), async (req, res) => {
   const {
     nombre,
     correo,
@@ -30,34 +27,28 @@ router.post("/", async (req, res) => {
     nombre_banco = null,
     numero_cuenta = null,
     titular_cuenta = null,
-    // Información del cliente
     rut = null,
     nombre_fantasia = null,
     giro_actividad_economica = null,
-    // Información del representante
     nombre_representante = null,
     cargo_representante = null,
     correo_representante = null,
     telefono_representante = null,
     relacion_representante = null,
-    // Información de contacto
     direccion_calle = null,
     direccion_numero = null,
     direccion_ciudad = null,
     direccion_region = null,
     sitio_web = null,
     telefono_corporativo = null,
-    // Información financiera
     metodo_pago = null,
     dia_pago = null,
     moneda = null,
   } = req.body;
 
   try {
-    // Obtener empresa_id del token
     const authUser = getUserFromAuthHeader(req);
 
-    // Validar que exista el token y el empresaId
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -124,14 +115,10 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Listar clientes filtrados por empresa del token
 router.get("/", async (req, res) => {
   try {
-    // Simular latencia de 4 segundos
-    await delay(4000);
     const authUser = getUserFromAuthHeader(req);
 
-    // Si no hay token o no hay empresaId, retornar error
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -141,7 +128,6 @@ router.get("/", async (req, res) => {
 
     console.log("authUser", authUser.empresaId);
 
-    // Filtrar clientes por empresa_id del token
     const result = await pool.query(
       "SELECT * FROM clientes WHERE empresa_id = $1 ORDER BY id DESC",
       [authUser.empresaId]
@@ -157,13 +143,11 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Buscar cliente por nombre (contiene) filtrado por empresa del token
 router.get("/search", async (req, res) => {
   const { name } = req.query;
   try {
     const authUser = getUserFromAuthHeader(req);
 
-    // Si no hay token o no hay empresaId, retornar error
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -185,12 +169,10 @@ router.get("/search", async (req, res) => {
   }
 });
 
-// Obtener cliente por id (validando que pertenezca a la empresa del token)
 router.get("/:id", async (req, res) => {
   try {
     const authUser = getUserFromAuthHeader(req);
 
-    // Si no hay token o no hay empresaId, retornar error
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -216,8 +198,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Editar cliente (validando que pertenezca a la empresa del token)
-router.put("/:id", async (req, res) => {
+router.put("/:id", validate(clienteSchema), async (req, res) => {
   const {
     nombre,
     correo,
@@ -227,24 +208,20 @@ router.put("/:id", async (req, res) => {
     nombre_banco = null,
     numero_cuenta = null,
     titular_cuenta = null,
-    // Información del cliente
     rut = null,
     nombre_fantasia = null,
     giro_actividad_economica = null,
-    // Información del representante
     nombre_representante = null,
     cargo_representante = null,
     correo_representante = null,
     telefono_representante = null,
     relacion_representante = null,
-    // Información de contacto
     direccion_calle = null,
     direccion_numero = null,
     direccion_ciudad = null,
     direccion_region = null,
     sitio_web = null,
     telefono_corporativo = null,
-    // Información financiera
     metodo_pago = null,
     dia_pago = null,
     moneda = null,
@@ -253,7 +230,6 @@ router.put("/:id", async (req, res) => {
   try {
     const authUser = getUserFromAuthHeader(req);
 
-    // Si no hay token o no hay empresaId, retornar error
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -261,8 +237,6 @@ router.put("/:id", async (req, res) => {
       });
     }
 
-    // Actualizar cliente validando que pertenezca a la empresa del token
-    // El empresa_id se mantiene del token, no se puede cambiar desde el body
     const result = await pool.query(
       `UPDATE clientes SET 
         nombre=$1, correo=$2, telefono=$3, direccion=$4, es_empresa=$5, nombre_banco=$6, numero_cuenta=$7, titular_cuenta=$8,
@@ -323,12 +297,10 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// Eliminar cliente (validando que pertenezca a la empresa del token)
 router.delete("/:id", async (req, res) => {
   try {
     const authUser = getUserFromAuthHeader(req);
 
-    // Si no hay token o no hay empresaId, retornar error
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -336,7 +308,6 @@ router.delete("/:id", async (req, res) => {
       });
     }
 
-    // Eliminar cliente validando que pertenezca a la empresa del token
     const result = await pool.query(
       "DELETE FROM clientes WHERE id=$1 AND empresa_id = $2 RETURNING *",
       [req.params.id, authUser.empresaId]

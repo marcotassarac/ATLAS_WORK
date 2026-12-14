@@ -1,6 +1,12 @@
 const express = require("express");
 const { pool } = require("../db");
 const jwt = require("jsonwebtoken");
+const validate = require("../middleware/validate");
+const {
+  createEmpresaSchema,
+  createEmpresaConUsuarioSchema,
+  updateEmpresaSchema,
+} = require("../validations/empresas");
 
 const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
@@ -16,30 +22,44 @@ function getUserFromAuthHeader(req) {
   }
 }
 
-// Crear empresa (con usuario y relación)
 router.post("/", async (req, res) => {
-  // Verificar si viene el formato nuevo con usuario y empresa
   if (req.body.usuario && req.body.empresa) {
+    try {
+      await createEmpresaConUsuarioSchema.validate(req.body, { abortEarly: false, stripUnknown: true });
+    } catch (error) {
+      if (error.name === "ValidationError") {
+        const errors = error.inner.map((err) => ({
+          field: err.path,
+          message: err.message,
+        }));
+        return res.status(400).json({
+          error: "Error de validación",
+          glosa: "Los datos proporcionados no son válidos",
+          detalles: errors,
+        });
+      }
+      return res.status(500).json({
+        error: "Error en la validación",
+        glosa: error.message || error.toString(),
+      });
+    }
     const { usuario, empresa } = req.body;
     const { nombre_usuario, contrasena_hash, correo: correoUsuario } = usuario;
     const { nombre, direccion = null, telefono = null, correo } = empresa;
 
     try {
-      // 1. Crear usuario
       const usuarioResult = await pool.query(
         "INSERT INTO usuarios (nombre_usuario, contrasena_hash, correo) VALUES ($1, $2, $3) RETURNING id, nombre_usuario, correo, created_at",
         [nombre_usuario, contrasena_hash, correoUsuario]
       );
       const usuarioId = usuarioResult.rows[0].id;
 
-      // 2. Crear empresa
       const empresaResult = await pool.query(
         "INSERT INTO empresas (nombre, direccion, telefono, correo) VALUES ($1, $2, $3, $4) RETURNING *",
         [nombre, direccion, telefono, correo]
       );
       const empresaId = empresaResult.rows[0].id;
 
-      // 3. Crear relación empresa-usuario con rol administrador (ID 1)
       await pool.query(
         "INSERT INTO empresa_usuarios (empresa_id, usuario_id, rol_id) VALUES ($1, $2, $3) RETURNING *",
         [empresaId, usuarioId, 1]
@@ -59,7 +79,25 @@ router.post("/", async (req, res) => {
         });
     }
   } else {
-    // Formato anterior: solo crear empresa
+    try {
+      await createEmpresaSchema.validate(req.body, { abortEarly: false, stripUnknown: true });
+    } catch (error) {
+      if (error.name === "ValidationError") {
+        const errors = error.inner.map((err) => ({
+          field: err.path,
+          message: err.message,
+        }));
+        return res.status(400).json({
+          error: "Error de validación",
+          glosa: "Los datos proporcionados no son válidos",
+          detalles: errors,
+        });
+      }
+      return res.status(500).json({
+        error: "Error en la validación",
+        glosa: error.message || error.toString(),
+      });
+    }
     const { nombre, direccion = null, telefono = null, correo } = req.body;
     try {
       const result = await pool.query(
@@ -89,7 +127,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Listar empresas
 router.get("/", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM empresas ORDER BY id DESC");
@@ -105,7 +142,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Obtener empresa por id
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM empresas WHERE id=$1", [
@@ -125,8 +161,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Actualizar empresa
-router.put("/:id", async (req, res) => {
+router.put("/:id", validate(updateEmpresaSchema), async (req, res) => {
   const { nombre, direccion = null, telefono = null, correo } = req.body;
   try {
     const result = await pool.query(
@@ -157,7 +192,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// Eliminar empresa
 router.delete("/:id", async (req, res) => {
   try {
     const result = await pool.query(

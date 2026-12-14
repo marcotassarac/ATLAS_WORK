@@ -100,14 +100,12 @@ export default function ClientesList() {
               iconPosition="start"
               className="!min-h-[auto] !h-auto !pt-4"
             />
-            {role === "administrador" && (
-              <Tab
-                label="Crear Cliente"
-                icon={<AddIcon />}
-                iconPosition="start"
-                className="!min-h-[auto] !h-auto !pt-4"
-              />
-            )}
+            <Tab
+              label="Crear Cliente"
+              icon={<AddIcon />}
+              iconPosition="start"
+              className="!min-h-[auto] !h-auto !pt-4"
+            />
           </Tabs>
         </Box>
 
@@ -122,7 +120,7 @@ export default function ClientesList() {
         )}
 
         {/* Pestaña: Crear Cliente */}
-        {tabValue === 1 && role === "administrador" && (
+        {tabValue === 1 && (
           <ClientesTabCreate onSuccess={handleCreateSuccess} onLoad={load} />
         )}
       </Card>

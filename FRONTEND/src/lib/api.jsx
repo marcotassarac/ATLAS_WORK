@@ -1,7 +1,7 @@
 import axios from "axios";
 import { toast } from "sonner";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4450";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4451";
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -28,9 +28,11 @@ api.interceptors.request.use(
       url.includes("/empresas") &&
       config.method?.toLowerCase() === "post" &&
       !token;
+    // Rutas públicas de contratos compartidos
+    const isPublicContract = url.includes("/public/contratos");
 
-    // Si no es login ni registro, agregar el token si existe
-    if (!isLogin && !isRegister && token) {
+    // Si no es login, registro ni ruta pública, agregar el token si existe
+    if (!isLogin && !isRegister && !isPublicContract && token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 

@@ -20,7 +20,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 
 export default function UsuariosTabList({ items, onDelete }) {
-  const { role } = useAuth();
+  const { role, user } = useAuth();
   const navigate = useNavigate();
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [userToDelete, setUserToDelete] = useState(null);
@@ -104,10 +104,14 @@ export default function UsuariosTabList({ items, onDelete }) {
         enableColumnFilter: false,
         enableSorting: false,
         enableColumnActions: false,
-        Cell: ({ row }) => (
-          <Stack direction="row" spacing={1} justifyContent="flex-end">
-            {role === "administrador" ? (
-              <>
+        Cell: ({ row }) => {
+          // El editor solo puede editar su propio usuario
+          const puedeEditar = role === "administrador" || 
+            (role === "editor" && user?.usuarioId && Number(user.usuarioId) === Number(row.original.id));
+          
+          return (
+            <Stack direction="row" spacing={1} justifyContent="flex-end">
+              {puedeEditar && (
                 <IconButton
                   color="primary"
                   size="small"
@@ -123,6 +127,8 @@ export default function UsuariosTabList({ items, onDelete }) {
                 >
                   <EditIcon />
                 </IconButton>
+              )}
+              {role === "administrador" && (
                 <IconButton
                   color="error"
                   size="small"
@@ -141,17 +147,18 @@ export default function UsuariosTabList({ items, onDelete }) {
                 >
                   <DeleteIcon />
                 </IconButton>
-              </>
-            ) : (
-              <Typography variant="body2" color="text.secondary">
-                Solo lectura
-              </Typography>
-            )}
-          </Stack>
-        ),
+              )}
+              {!puedeEditar && role !== "administrador" && (
+                <Typography variant="body2" color="text.secondary">
+                  Solo lectura
+                </Typography>
+              )}
+            </Stack>
+          );
+        },
       },
     ],
-    [role, navigate, handleDeleteClick]
+    [role, user, navigate, handleDeleteClick]
   );
 
   return (

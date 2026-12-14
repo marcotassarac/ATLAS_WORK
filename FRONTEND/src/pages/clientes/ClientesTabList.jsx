@@ -106,23 +106,35 @@ export default function ClientesTabList({ items, onDelete, onLoad, loading = fal
       {
         accessorKey: "direccion",
         header: "Dirección",
-        size: 200,
-        Cell: ({ row }) => (
-          <Stack direction="row" spacing={1} alignItems="center">
-            <LocationOnIcon fontSize="small" color="action" />
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{
-                maxWidth: 200,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              {row.original.direccion}
-            </Typography>
-          </Stack>
-        ),
+        size: 300,
+        Cell: ({ row }) => {
+          const direccionParts = [
+            row.original.direccion_calle,
+            row.original.direccion_numero,
+            row.original.direccion_ciudad,
+            row.original.direccion_region,
+          ].filter(Boolean); // Filtra valores vacíos, null o undefined
+          
+          const direccionCompleta = direccionParts.join(", ");
+          
+          return (
+            <Stack direction="row" spacing={1} alignItems="center">
+              <LocationOnIcon fontSize="small" color="action" />
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{
+                  maxWidth: 300,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+                title={direccionCompleta}
+              >
+                {direccionCompleta || "Sin dirección"}
+              </Typography>
+            </Stack>
+          );
+        },
       },
       {
         id: "acciones",
@@ -133,43 +145,37 @@ export default function ClientesTabList({ items, onDelete, onLoad, loading = fal
         enableColumnActions: false,
         Cell: ({ row }) => (
           <Stack direction="row" spacing={1} justifyContent="flex-end">
-            {role === "administrador" ? (
-              <>
-                <IconButton
-                  color="primary"
-                  size="small"
-                  data-testid={`button-cliente-editar-${row.original.id}`}
-                  onClick={() =>
-                    navigate(`/clientes/${row.original.id}/editar`)
-                  }
-                  sx={{
-                    "&:hover": {
-                      backgroundColor: "rgba(102, 126, 234, 0.1)",
-                    },
-                  }}
-                >
-                  <EditIcon />
-                </IconButton>
-                <IconButton
-                  color="error"
-                  size="small"
-                  data-testid={`button-cliente-eliminar-${row.original.id}`}
-                  onClick={() =>
-                    handleDeleteClick(row.original.id, row.original.nombre)
-                  }
-                  sx={{
-                    "&:hover": {
-                      backgroundColor: "rgba(211, 47, 47, 0.1)",
-                    },
-                  }}
-                >
-                  <DeleteIcon />
-                </IconButton>
-              </>
-            ) : (
-              <Typography variant="body2" color="text.secondary">
-                Solo lectura
-              </Typography>
+            <IconButton
+              color="primary"
+              size="small"
+              data-testid={`button-cliente-editar-${row.original.id}`}
+              onClick={() =>
+                navigate(`/clientes/${row.original.id}/editar`)
+              }
+              sx={{
+                "&:hover": {
+                  backgroundColor: "rgba(102, 126, 234, 0.1)",
+                },
+              }}
+            >
+              <EditIcon />
+            </IconButton>
+            {role === "administrador" && (
+              <IconButton
+                color="error"
+                size="small"
+                data-testid={`button-cliente-eliminar-${row.original.id}`}
+                onClick={() =>
+                  handleDeleteClick(row.original.id, row.original.nombre)
+                }
+                sx={{
+                  "&:hover": {
+                    backgroundColor: "rgba(211, 47, 47, 0.1)",
+                  },
+                }}
+              >
+                <DeleteIcon />
+              </IconButton>
             )}
           </Stack>
         ),

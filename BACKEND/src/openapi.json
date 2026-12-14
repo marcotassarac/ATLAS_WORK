@@ -4,7 +4,7 @@
     "title": "Atlas API (español)",
     "version": "1.0.0"
   },
-  "servers": [{ "url": "http://localhost:4450" }],
+  "servers": [{ "url": "http://localhost:4451" }],
   "paths": {
     "/autenticacion/login": {
       "post": {
@@ -49,7 +49,12 @@
     "/usuarios": {
       "get": {
         "summary": "Listar usuarios",
-        "responses": { "200": { "description": "OK" } }
+        "description": "Lista todos los usuarios de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" }
+        }
       },
       "post": {
         "summary": "Crear usuario",
@@ -67,6 +72,8 @@
     "/usuarios/{id}": {
       "get": {
         "summary": "Obtener usuario",
+        "description": "Obtiene la información de un usuario específico, incluyendo su rol en la empresa.",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -75,10 +82,16 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Usuario no encontrado" }
+        }
       },
       "put": {
         "summary": "Actualizar usuario",
+        "description": "Actualiza la información de un usuario. Puede incluir actualización de rol. No se puede cambiar el rol del único administrador ni el propio rol.",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -91,14 +104,31 @@
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/UsuarioCrear" }
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre_usuario": { "type": "string" },
+                  "contrasena_hash": { "type": "string" },
+                  "correo": { "type": "string" },
+                  "rol_id": {
+                    "type": "integer",
+                    "description": "ID del rol a asignar"
+                  }
+                }
+              }
             }
           }
         },
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "400": { "description": "No se puede cambiar el rol" },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Usuario no encontrado" }
+        }
       },
       "delete": {
         "summary": "Eliminar usuario",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -107,16 +137,38 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": {
+            "description": "Usuario eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "description": "Usuario no encontrado" }
+        }
       }
     },
     "/clientes": {
       "get": {
         "summary": "Listar clientes",
-        "responses": { "200": { "description": "OK" } }
+        "description": "Lista todos los clientes de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" }
+        }
       },
       "post": {
         "summary": "Crear cliente",
+        "description": "Crea un nuevo cliente asociado a la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
         "requestBody": {
           "required": true,
           "content": {
@@ -125,7 +177,10 @@
             }
           }
         },
-        "responses": { "201": { "description": "Creado" } }
+        "responses": {
+          "201": { "description": "Creado" },
+          "401": { "description": "No autorizado" }
+        }
       }
     },
     "/clientes/search": {
@@ -150,6 +205,8 @@
     "/clientes/{id}": {
       "get": {
         "summary": "Obtener cliente",
+        "description": "Obtiene la información de un cliente específico de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -158,10 +215,16 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Cliente no encontrado" }
+        }
       },
       "put": {
         "summary": "Actualizar cliente",
+        "description": "Actualiza la información de un cliente de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -178,10 +241,16 @@
             }
           }
         },
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Cliente no encontrado" }
+        }
       },
       "delete": {
         "summary": "Eliminar cliente",
+        "description": "Elimina un cliente de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -190,21 +259,65 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": {
+            "description": "Cliente eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Cliente no encontrado" }
+        }
       }
     },
     "/contratos": {
       "get": {
         "summary": "Listar contratos",
-        "responses": { "200": { "description": "OK" } }
+        "description": "Lista todos los contratos de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" }
+        }
       },
       "post": {
-        "summary": "Crear contrato con archivo",
+        "summary": "Crear contrato con archivo(s)",
+        "description": "Crea un contrato con uno o más archivos. Se pueden enviar hasta 10 archivos.",
+        "security": [{ "bearerAuth": [] }],
         "requestBody": {
           "required": true,
           "content": {
             "multipart/form-data": {
-              "schema": { "$ref": "#/components/schemas/ContratoForm" }
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cliente_id": { "type": "integer" },
+                  "titulo": { "type": "string" },
+                  "descripcion": { "type": "string" },
+                  "fecha_inicio": { "type": "string", "format": "date" },
+                  "fecha_fin": { "type": "string", "format": "date" },
+                  "files": {
+                    "type": "array",
+                    "items": { "type": "string", "format": "binary" },
+                    "description": "Hasta 10 archivos PDF"
+                  }
+                },
+                "required": [
+                  "cliente_id",
+                  "titulo",
+                  "fecha_inicio",
+                  "fecha_fin",
+                  "files"
+                ]
+              }
             }
           }
         },
@@ -265,7 +378,10 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "404": { "description": "Contrato no encontrado" }
+        }
       },
       "put": {
         "summary": "Actualizar contrato",
@@ -291,7 +407,11 @@
                   "descripcion": { "type": "string" },
                   "fecha_inicio": { "type": "string", "format": "date" },
                   "fecha_fin": { "type": "string", "format": "date" },
-                  "file": { "type": "string", "format": "binary" }
+                  "files": {
+                    "type": "array",
+                    "items": { "type": "string", "format": "binary" },
+                    "description": "Hasta 10 archivos PDF. Si se envía, se agregarán como nuevos documentos manteniendo el historial."
+                  }
                 }
               }
             },
@@ -337,6 +457,8 @@
       },
       "delete": {
         "summary": "Eliminar contrato",
+        "description": "Elimina un contrato y todos sus archivos asociados.",
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "path",
@@ -345,12 +467,136 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": {
+            "description": "Contrato eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "description": "Contrato no encontrado" }
+        }
+      }
+    },
+    "/contratos/{id}/files": {
+      "get": {
+        "summary": "Listar archivos del contrato",
+        "description": "Retorna la lista de todos los archivos asociados a un contrato, ordenados por fecha de creación descendente.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer" },
+                      "nombre_archivo": { "type": "string" },
+                      "created_at": { "type": "string", "format": "date-time" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "description": "Contrato no encontrado" }
+        }
+      }
+    },
+    "/contratos/{id}/file/{fileId}": {
+      "get": {
+        "summary": "Descargar archivo específico del contrato",
+        "description": "Descarga un archivo PDF específico de un contrato por su ID de archivo.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true,
+            "description": "ID del contrato"
+          },
+          {
+            "in": "path",
+            "name": "fileId",
+            "schema": { "type": "integer" },
+            "required": true,
+            "description": "ID del archivo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archivo PDF",
+            "content": {
+              "application/pdf": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Archivo no encontrado" }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar archivo específico del contrato",
+        "description": "Elimina un archivo específico de un contrato. Requiere autenticación y que el contrato pertenezca a la empresa del usuario.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true,
+            "description": "ID del contrato"
+          },
+          {
+            "in": "path",
+            "name": "fileId",
+            "schema": { "type": "integer" },
+            "required": true,
+            "description": "ID del archivo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archivo eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "No autorizado" },
+          "404": { "description": "Contrato o archivo no encontrado" }
+        }
       }
     },
     "/contratos/{id}/file": {
       "get": {
-        "summary": "Ver archivo PDF del contrato",
+        "summary": "Ver último archivo PDF del contrato",
+        "description": "Endpoint legacy que retorna el último archivo subido del contrato (para compatibilidad).",
         "parameters": [
           {
             "in": "path",
@@ -359,16 +605,158 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": {
+            "description": "Archivo PDF",
+            "content": {
+              "application/pdf": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          },
+          "404": { "description": "Archivo no encontrado" }
+        }
+      }
+    },
+    "/contratos/{id}/share": {
+      "post": {
+        "summary": "Generar enlace compartido para contrato",
+        "description": "Genera un enlace compartido con contraseña para acceder al contrato de forma pública. La contraseña debe tener al menos 4 caracteres.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 4,
+                    "description": "Contraseña para acceder al contrato compartido (mínimo 4 caracteres)"
+                  }
+                },
+                "required": ["password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Enlace compartido generado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shareUrl": { "type": "string", "format": "uri" },
+                    "shareToken": { "type": "string" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Contraseña inválida" },
+          "401": { "description": "No autorizado" },
+          "404": {
+            "description": "Contrato no encontrado o no pertenece a tu empresa"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Desactivar enlace compartido",
+        "description": "Desactiva el enlace compartido de un contrato.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Enlace desactivado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "No autorizado" },
+          "404": {
+            "description": "Contrato no encontrado o no pertenece a tu empresa"
+          }
+        }
+      },
+      "get": {
+        "summary": "Obtener información del enlace compartido",
+        "description": "Obtiene la información del enlace compartido de un contrato (solo para el dueño del contrato).",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": { "type": "integer" },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del enlace compartido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shareEnabled": { "type": "boolean" },
+                    "shareToken": { "type": "string", "nullable": true },
+                    "shareUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "No autorizado" },
+          "404": {
+            "description": "Contrato no encontrado o no pertenece a tu empresa"
+          }
+        }
       }
     },
     "/auditoria": {
       "get": {
         "summary": "Listar auditoría",
-        "responses": { "200": { "description": "OK" } }
+        "description": "Lista todos los registros de auditoría de la empresa del usuario autenticado.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" }
+        }
       },
       "post": {
         "summary": "Registrar auditoría",
+        "description": "Registra un nuevo evento en la auditoría. El usuario se obtiene del token JWT.",
+        "security": [{ "bearerAuth": [] }],
         "requestBody": {
           "required": true,
           "content": {
@@ -377,7 +765,10 @@
             }
           }
         },
-        "responses": { "201": { "description": "Creado" } }
+        "responses": {
+          "201": { "description": "Creado" },
+          "401": { "description": "No autorizado" }
+        }
       }
     },
     "/empresas": {
@@ -517,19 +908,55 @@
     "/empresa-usuarios": {
       "get": {
         "summary": "Listar vínculos empresa-usuarios",
-        "responses": { "200": { "description": "OK" } }
+        "description": "Lista todos los usuarios vinculados a la empresa del usuario autenticado, incluyendo sus roles.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK" },
+          "401": { "description": "No autorizado" }
+        }
       },
       "post": {
         "summary": "Crear vínculo",
+        "description": "Crea un vínculo entre un usuario y la empresa del usuario autenticado. Puede crear un nuevo usuario o vincular uno existente.",
+        "security": [{ "bearerAuth": [] }],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/EmpresaUsuario" }
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "usuario_id": {
+                    "type": "integer",
+                    "description": "ID del usuario existente (opcional si se proporcionan datos del usuario)"
+                  },
+                  "rol_id": {
+                    "type": "integer",
+                    "description": "ID del rol a asignar"
+                  },
+                  "nombre_usuario": {
+                    "type": "string",
+                    "description": "Nombre de usuario (requerido si no se proporciona usuario_id)"
+                  },
+                  "contrasena_hash": {
+                    "type": "string",
+                    "description": "Contraseña hash (requerido si no se proporciona usuario_id)"
+                  },
+                  "correo": {
+                    "type": "string",
+                    "description": "Correo electrónico (requerido si no se proporciona usuario_id)"
+                  }
+                },
+                "required": ["rol_id"]
+              }
             }
           }
         },
-        "responses": { "201": { "description": "Creado" } }
+        "responses": {
+          "201": { "description": "Creado" },
+          "400": { "description": "Datos inválidos" },
+          "401": { "description": "No autorizado" }
+        }
       }
     },
     "/empresa-usuarios/{id}": {
@@ -543,7 +970,10 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "404": { "description": "Vínculo no encontrado" }
+        }
       },
       "put": {
         "summary": "Actualizar vínculo",
@@ -563,7 +993,10 @@
             }
           }
         },
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": { "description": "OK" },
+          "404": { "description": "Vínculo no encontrado" }
+        }
       },
       "delete": {
         "summary": "Eliminar vínculo",
@@ -575,7 +1008,22 @@
             "required": true
           }
         ],
-        "responses": { "200": { "description": "OK" } }
+        "responses": {
+          "200": {
+            "description": "Vínculo eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "description": "Vínculo no encontrado" }
+        }
       }
     },
     "/metricas": {
@@ -595,6 +1043,152 @@
             }
           },
           "401": { "description": "No autorizado" }
+        }
+      }
+    },
+    "/public/contratos/{token}/verify": {
+      "post": {
+        "summary": "Verificar contraseña de contrato compartido",
+        "description": "Endpoint público para verificar la contraseña y obtener información básica de un contrato compartido.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": { "type": "string" },
+            "required": true,
+            "description": "Token del contrato compartido"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "description": "Contraseña del contrato compartido"
+                  }
+                },
+                "required": ["password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contraseña verificada correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "integer" },
+                    "titulo": { "type": "string" },
+                    "descripcion": { "type": "string", "nullable": true },
+                    "fecha_inicio": { "type": "string", "format": "date" },
+                    "fecha_fin": { "type": "string", "format": "date" },
+                    "cliente_nombre": { "type": "string" },
+                    "verified": { "type": "boolean" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Contraseña requerida" },
+          "401": { "description": "Contraseña incorrecta" },
+          "403": { "description": "Enlace desactivado" },
+          "404": { "description": "Contrato no encontrado" }
+        }
+      }
+    },
+    "/public/contratos/{token}/files": {
+      "get": {
+        "summary": "Listar archivos de contrato compartido",
+        "description": "Endpoint público para listar los archivos de un contrato compartido. Requiere la contraseña como query parameter.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": { "type": "string" },
+            "required": true,
+            "description": "Token del contrato compartido"
+          },
+          {
+            "in": "query",
+            "name": "password",
+            "schema": { "type": "string" },
+            "required": true,
+            "description": "Contraseña del contrato compartido"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de archivos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer" },
+                      "nombre_archivo": { "type": "string" },
+                      "created_at": { "type": "string", "format": "date-time" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Contraseña requerida" },
+          "401": { "description": "Contraseña incorrecta" },
+          "403": { "description": "Enlace desactivado" },
+          "404": { "description": "Contrato no encontrado" }
+        }
+      }
+    },
+    "/public/contratos/{token}/file/{fileId}": {
+      "get": {
+        "summary": "Descargar archivo de contrato compartido",
+        "description": "Endpoint público para descargar un archivo específico de un contrato compartido. Requiere la contraseña como query parameter.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": { "type": "string" },
+            "required": true,
+            "description": "Token del contrato compartido"
+          },
+          {
+            "in": "path",
+            "name": "fileId",
+            "schema": { "type": "integer" },
+            "required": true,
+            "description": "ID del archivo"
+          },
+          {
+            "in": "query",
+            "name": "password",
+            "schema": { "type": "string" },
+            "required": true,
+            "description": "Contraseña del contrato compartido"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archivo PDF",
+            "content": {
+              "application/pdf": {
+                "schema": { "type": "string", "format": "binary" }
+              }
+            }
+          },
+          "400": { "description": "Contraseña requerida" },
+          "401": { "description": "Contraseña incorrecta" },
+          "403": { "description": "Enlace desactivado" },
+          "404": { "description": "Contrato o archivo no encontrado" }
         }
       }
     }
@@ -633,14 +1227,18 @@
           "descripcion": { "type": "string" },
           "fecha_inicio": { "type": "string", "format": "date" },
           "fecha_fin": { "type": "string", "format": "date" },
-          "file": { "type": "string", "format": "binary" }
+          "files": {
+            "type": "array",
+            "items": { "type": "string", "format": "binary" },
+            "description": "Hasta 10 archivos PDF"
+          }
         },
         "required": [
           "cliente_id",
           "titulo",
           "fecha_inicio",
           "fecha_fin",
-          "file"
+          "files"
         ]
       },
       "AuditoriaCrear": {

@@ -35,13 +35,11 @@ export default function Layout() {
     { to: "/clientes", label: "Clientes", icon: <BusinessIcon /> },
     { to: "/contratos", label: "Contratos", icon: <DescriptionIcon /> },
     { to: "/auditoria", label: "Auditoría", icon: <HistoryIcon /> },
-  ];
-  const adminItems = [
     { to: "/usuarios", label: "Usuarios", icon: <PeopleIcon /> },
   ];
 
   const handleEditAccount = () => {
-    navigate(`/usuarios/${user?.id || 1}/editar`);
+    navigate(`/usuarios/${user?.usuarioId || 1}/editar`);
   };
 
   const handleLogout = () => {
@@ -67,33 +65,31 @@ export default function Layout() {
 
       {/* Listado de accesos */}
       <List sx={{ flex: 1, py: 2 }}>
-        {[...menuItems, ...(role === "administrador" ? adminItems : [])].map(
-          (item) => {
-            const active = location.pathname.startsWith(item.to);
-            return (
-              <ListItemButton
-                key={item.to}
-                selected={active}
-                component={Link}
-                to={item.to}
-                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                sx={{ mx: 1, mb: 0.5, borderRadius: 1 }}
-              >
-                <ListItemIcon className="!text-primary">
-                  {item.icon}
-                </ListItemIcon>
-                <ListItemText
-                  primary={item.label}
-                  primaryTypographyProps={{
-                    fontFamily: '"Rubik", sans-serif',
-                    fontWeight: 500,
-                    fontSize: 14,
-                  }}
-                />
-              </ListItemButton>
-            );
-          }
-        )}
+        {[...menuItems].map((item) => {
+          const active = location.pathname.startsWith(item.to);
+          return (
+            <ListItemButton
+              key={item.to}
+              selected={active}
+              component={Link}
+              to={item.to}
+              data-testid={`link-nav-${item.label
+                .toLowerCase()
+                .replace(/\s+/g, "-")}`}
+              sx={{ mx: 1, mb: 0.5, borderRadius: 1 }}
+            >
+              <ListItemIcon className="!text-primary">{item.icon}</ListItemIcon>
+              <ListItemText
+                primary={item.label}
+                primaryTypographyProps={{
+                  fontFamily: '"Rubik", sans-serif',
+                  fontWeight: 500,
+                  fontSize: 14,
+                }}
+              />
+            </ListItemButton>
+          );
+        })}
       </List>
 
       {/* Cuadro con información del usuario */}

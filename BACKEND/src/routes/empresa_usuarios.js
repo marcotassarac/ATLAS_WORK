@@ -1,6 +1,11 @@
 const express = require("express");
 const { pool } = require("../db");
 const jwt = require("jsonwebtoken");
+const validate = require("../middleware/validate");
+const {
+  createEmpresaUsuarioSchema,
+  updateEmpresaUsuarioSchema,
+} = require("../validations/empresa_usuarios");
 
 const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
@@ -16,12 +21,10 @@ function getUserFromAuthHeader(req) {
   }
 }
 
-// Crear relación empresa-usuario con rol (crea usuario si no existe)
-router.post("/", async (req, res) => {
+router.post("/", validate(createEmpresaUsuarioSchema), async (req, res) => {
   try {
     const authUser = getUserFromAuthHeader(req);
 
-    // Validar token y empresaId
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -34,12 +37,9 @@ router.post("/", async (req, res) => {
     const { usuario_id, rol_id, nombre_usuario, contrasena_hash, correo } =
       req.body;
 
-    // Si viene usuario_id, usar ese (compatibilidad con formato anterior)
-    // Si vienen datos del usuario, crear el usuario primero
     if (usuario_id) {
       usuarioId = usuario_id;
     } else if (nombre_usuario && contrasena_hash && correo) {
-      // Crear usuario primero
       const usuarioResult = await pool.query(
         "INSERT INTO usuarios (nombre_usuario, contrasena_hash, correo) VALUES ($1, $2, $3) RETURNING id, nombre_usuario, correo, created_at",
         [nombre_usuario, contrasena_hash, correo]
@@ -53,7 +53,6 @@ router.post("/", async (req, res) => {
       });
     }
 
-    // Validar que venga rol_id
     if (!rol_id) {
       return res.status(400).json({
         error: "Datos inválidos",
@@ -61,7 +60,6 @@ router.post("/", async (req, res) => {
       });
     }
 
-    // Crear relación empresa-usuario
     const result = await pool.query(
       "INSERT INTO empresa_usuarios (empresa_id, usuario_id, rol_id) VALUES ($1, $2, $3) RETURNING *",
       [empresaId, usuarioId, rol_id]
@@ -85,12 +83,10 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Listar usuarios de la empresa (filtrado por empresa del token)
 router.get("/", async (req, res) => {
   try {
     const authUser = getUserFromAuthHeader(req);
 
-    // Validar token y empresaId
     if (!authUser || !authUser.empresaId) {
       return res.status(401).json({
         error: "No autorizado",
@@ -99,8 +95,6 @@ router.get("/", async (req, res) => {
     }
 
     const empresaId = authUser.empresaId;
-
-    // Obtener todos los usuarios de la empresa con la estructura solicitada
     const result = await pool.query(
       `
       SELECT 
@@ -129,7 +123,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Obtener vínculo por id
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query(
@@ -148,8 +141,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Actualizar vínculo
-router.put("/:id", async (req, res) => {
+router.put("/:id", validate(updateEmpresaUsuarioSchema), async (req, res) => {
   const { empresa_id, usuario_id, rol_id } = req.body;
   try {
     const result = await pool.query(
@@ -178,7 +170,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// Eliminar vínculo
 router.delete("/:id", async (req, res) => {
   try {
     const result = await pool.query(

@@ -161,6 +161,9 @@ CREATE TABLE public.contratos (
     descripcion text,
     fecha_inicio date NOT NULL,
     fecha_fin date NOT NULL,
+    share_token text,
+    share_password_hash text,
+    share_enabled boolean DEFAULT false,
     created_at timestamp with time zone DEFAULT now()
 );
 
@@ -191,6 +194,7 @@ CREATE TABLE public.documentos_contrato (
     id bigint NOT NULL,
     contract_id bigint,
     document bytea NOT NULL,
+    nombre_archivo text,
     created_at timestamp with time zone DEFAULT now()
 );
 
@@ -344,16 +348,16 @@ INSERT INTO public.roles OVERRIDING SYSTEM VALUE VALUES (2, 'editor');
 INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (1, 'admin', 'admin', 'admin@atlasfake.com');
 INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (2, 'editor', 'editor', 'editor@atlasfake.com');
 INSERT INTO public.empresas OVERRIDING SYSTEM VALUE VALUES (1, 'Altavia', 'Avenida Macul 4660, Macul, Santiago', '1234567890', 'altavia@atlasfake.com');
+
 INSERT INTO public.clientes OVERRIDING SYSTEM VALUE VALUES (1,'María González','maria.gonzalez@biotec.cl',
   '987654321','Av. Providencia 1234, Providencia, Santiago',true,'17654321-9','Biotec Solutions','Servicios Tecnológicos','Carlos Rojas','Gerente General','carlos.rojas@biotec.cl','912345678','Representante Legal','Av. Providencia','1234','Providencia','Region Metropolitana','https://www.biotec.cl','912345678','Banco Santander','9876543210','Biotec Solutions SpA','transferencia','5','CLP',1);
 INSERT INTO public.clientes OVERRIDING SYSTEM VALUE VALUES (2,'Pedro Morales','pedro.morales@constructoraandes.cl','998877665','Av. Apoquindo 4500, Las Condes, Santiago',true,'18933456-2','Constructora Andes','Construcción y Obras Civiles','Laura Fernández','Directora de Administración','laura.fernandez@constructoraandes.cl','934567890','Apoderada','Av. Apoquindo','4500','Las Condes','Region Metropolitana','https://www.constructoraandes.cl','998877665','Banco BCI','4567891230','Constructora Andes Ltda.','transferencia','10','CLP',1);
   
-INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (1, 1, 'Contrato de Servicios', 'Contrato de servicios de Biotec Solutions', '2026-01-01', '2026-12-31');
-INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (2, 2, 'Contrato de Servicios', 'Contrato de servicios de Construcción y Obras Civiles', '2026-01-01', '2026-12-31');
+INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (1, 1, 'Contrato de Servicios', 'Contrato de servicios de Biotec Solutions', '2026-01-01', '2026-12-31', '', '', false);
+INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (2, 2, 'Contrato de Servicios', 'Contrato de servicios de Construcción y Obras Civiles', '2026-01-01', '2026-12-31', '', '', false);
 
 INSERT INTO public.empresa_usuarios OVERRIDING SYSTEM VALUE VALUES (1, 1, 1, 1);
 INSERT INTO public.empresa_usuarios OVERRIDING SYSTEM VALUE VALUES (2, 1, 2, 2);
-
 --
 -- TOC entry 3092 (class 0 OID 0)
 -- Dependencies: 210
@@ -463,6 +467,15 @@ ALTER TABLE ONLY public.contratos
 
 
 --
+-- TOC entry (class 2606 OID)
+-- Name: contratos contratos_share_token_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.contratos
+    ADD CONSTRAINT contratos_share_token_key UNIQUE (share_token);
+
+
+--
 -- TOC entry 2924 (class 2606 OID 69004)
 -- Name: documentos_contrato documentos_contrato_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
@@ -559,6 +572,14 @@ ALTER TABLE ONLY public.clientes
 
 ALTER TABLE ONLY public.contratos
     ADD CONSTRAINT contratos_cliente_id_fkey FOREIGN KEY (cliente_id) REFERENCES public.clientes(id);
+
+
+--
+-- TOC entry (class 1259 OID)
+-- Name: idx_contratos_share_token; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_contratos_share_token ON public.contratos(share_token) WHERE share_token IS NOT NULL;
 
 
 --
