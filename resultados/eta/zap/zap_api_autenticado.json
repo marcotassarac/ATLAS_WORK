@@ -1,0 +1,1415 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Mon, 14 Dec 2026 03:26:36",
+	"created": "2026-12-14T03:26:36.795670230Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "90"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "786"
+		},
+		{
+			"level": "Low",
+			"reason": "Exceeded Low",
+			"site": "",
+			"key": "insight.network.failure",
+			"description": "Percentage of network failures",
+			"statistic": "26"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "9"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "77"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "22"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "12"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "55"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "23"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "77"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://host.docker.internal:4451",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "6"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:4451",
+			"@host": "host.docker.internal",
+			"@port": "4451",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10098",
+					"alertRef": "10098",
+					"alert": "Cross-Domain Misconfiguration",
+					"name": "Cross-Domain Misconfiguration",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:4451/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:4451/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:4451/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios ()({nombre_usuario,contrasena_hash,correo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
+					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
+					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
+					"cweid": "264",
+					"wascid": "14",
+					"sourceid": "10"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-2",
+					"alert": "A Server Error response code was returned by the server",
+					"name": "A Server Error response code was returned by the server",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:4451/clientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "67",
+							"uri": "http://host.docker.internal:4451/empresas/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "3790",
+							"uri": "http://host.docker.internal:4451/empresas/10/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "625",
+							"uri": "http://host.docker.internal:4451/contratos",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos ()(multipart:cliente_id,titulo,descripcion,fecha_inicio,fecha_fin,files)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "68",
+							"uri": "http://host.docker.internal:4451/roles",
+							"nodeName": "http:\/\/host.docker.internal:4451\/roles ()({nombre})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "http://host.docker.internal:4451/roles/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/roles\/10 ()({nombre})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "7",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "50",
+							"uri": "http://host.docker.internal:4451/clientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "155",
+							"uri": "http://host.docker.internal:4451/empresas/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "165",
+							"uri": "http://host.docker.internal:4451/roles",
+							"nodeName": "http:\/\/host.docker.internal:4451\/roles ()({nombre})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "167",
+							"uri": "http://host.docker.internal:4451/roles/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/roles\/10 ()({nombre})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "10037",
+					"alertRef": "10037",
+					"alert": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
+					"instances":[ 
+						{
+							"id": "36",
+							"uri": "http://host.docker.internal:4451/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://host.docker.internal:4451/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://host.docker.internal:4451/clientes",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://host.docker.internal:4451/clientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/10 ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10 ()({nombre_usuario,contrasena_hash,correo,rol_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework/</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "100001",
+					"alertRef": "100001",
+					"alert": "Unexpected Content-Type was returned",
+					"name": "Unexpected Content-Type was returned",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A Content-Type of text/html was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
+					"instances":[ 
+						{
+							"id": "78",
+							"uri": "http://host.docker.internal:4451/4218514460716245031",
+							"nodeName": "http:\/\/host.docker.internal:4451\/4218514460716245031",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "127",
+							"uri": "http://host.docker.internal:4451/autenticacion",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://host.docker.internal:4451/autenticacion/4029589777355141260",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/4029589777355141260",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "84",
+							"uri": "http://host.docker.internal:4451/contratos/10/3388963072891894370",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/3388963072891894370",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "156",
+							"uri": "http://host.docker.internal:4451/public",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "89",
+							"uri": "http://host.docker.internal:4451/public/4303698491728731696",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/4303698491728731696",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "188",
+							"uri": "http://host.docker.internal:4451/public/contratos",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "91",
+							"uri": "http://host.docker.internal:4451/public/contratos/3085901183142296042",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/3085901183142296042",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "205",
+							"uri": "http://host.docker.internal:4451/public/contratos/token",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/7209295402061962306",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/7209295402061962306",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "225",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/file",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/file",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2583",
+							"uri": "http://host.docker.internal:4451/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/latest\/meta-data\/ ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2600",
+							"uri": "http://host.docker.internal:4451/metadata/instance",
+							"nodeName": "http:\/\/host.docker.internal:4451\/metadata\/instance ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2610",
+							"uri": "http://host.docker.internal:4451/metadata/v1",
+							"nodeName": "http:\/\/host.docker.internal:4451\/metadata\/v1 ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2552",
+							"uri": "http://host.docker.internal:4451/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/opc\/v1\/instance\/ ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2565",
+							"uri": "http://host.docker.internal:4451/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/opc\/v2\/instance\/ ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2619",
+							"uri": "http://host.docker.internal:4451/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/host.docker.internal:4451\/openstack\/latest\/meta_data.json ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						}
+					],
+					"count": "17",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "63"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "37",
+							"uri": "http://host.docker.internal:4451/clientes",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "27",
+							"uri": "http://host.docker.internal:4451/clientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/10",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:4451/clientes/search?name=ZAP",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/search (name)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "26",
+							"uri": "http://host.docker.internal:4451/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "25",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:4451/contratos/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:4451/contratos/10/file/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/file\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3789",
+							"uri": "http://host.docker.internal:4451/contratos/10/file/10/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/file\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "51",
+							"uri": "http://host.docker.internal:4451/contratos/10/share",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/share",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://host.docker.internal:4451/empresa-usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresa-usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://host.docker.internal:4451/4218514460716245031",
+							"nodeName": "http:\/\/host.docker.internal:4451\/4218514460716245031",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "126",
+							"uri": "http://host.docker.internal:4451/autenticacion",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "79",
+							"uri": "http://host.docker.internal:4451/autenticacion/4029589777355141260",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/4029589777355141260",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "81",
+							"uri": "http://host.docker.internal:4451/clientes/4723349643850792079",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/4723349643850792079",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:4451/contratos/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "83",
+							"uri": "http://host.docker.internal:4451/contratos/10/3388963072891894370",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/3388963072891894370",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://host.docker.internal:4451/contratos/10/file",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/file",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:4451/contratos/10/file/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/file\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "85",
+							"uri": "http://host.docker.internal:4451/contratos/10/file/2718339566221364272",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/file\/2718339566221364272",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "47",
+							"uri": "http://host.docker.internal:4451/contratos/10/share",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/share",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
+							"uri": "http://host.docker.internal:4451/contratos/6582173647574523592",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/6582173647574523592",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "71",
+							"uri": "http://host.docker.internal:4451/empresa-usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresa-usuarios\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "86",
+							"uri": "http://host.docker.internal:4451/empresa-usuarios/7994062778550656605",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresa-usuarios\/7994062778550656605",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "87",
+							"uri": "http://host.docker.internal:4451/empresas/3623232091899422751",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas\/3623232091899422751",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "154",
+							"uri": "http://host.docker.internal:4451/public",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "88",
+							"uri": "http://host.docker.internal:4451/public/4303698491728731696",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/4303698491728731696",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "187",
+							"uri": "http://host.docker.internal:4451/public/contratos",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "90",
+							"uri": "http://host.docker.internal:4451/public/contratos/3085901183142296042",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/3085901183142296042",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "203",
+							"uri": "http://host.docker.internal:4451/public/contratos/token",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/7209295402061962306",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/7209295402061962306",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "224",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/file",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/file",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/file/10?password=ZAP",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/file\/10 (password)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/file/5096672893833603571",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/file\/5096672893833603571",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "75",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/files?password=ZAP",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/files (password)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "95",
+							"uri": "http://host.docker.internal:4451/roles/5074213465182898974",
+							"nodeName": "http:\/\/host.docker.internal:4451\/roles\/5074213465182898974",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "96",
+							"uri": "http://host.docker.internal:4451/usuarios/2615420690139554742",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/2615420690139554742",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1099",
+							"uri": "http://host.docker.internal:4451/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:4451/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:4451/clientes",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3788",
+							"uri": "http://host.docker.internal:4451/clientes/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/ ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://host.docker.internal:4451/contratos",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos ()(multipart:cliente_id,titulo,descripcion,fecha_inicio,fecha_fin,files)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://host.docker.internal:4451/contratos/10/share",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/share ()({password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "97",
+							"uri": "http://host.docker.internal:4451/contratos/10/share",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10\/share ()({password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "70",
+							"uri": "http://host.docker.internal:4451/empresa-usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresa-usuarios ()({usuario_id,rol_id,nombre_usuario,contrasena_hash,correo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://host.docker.internal:4451/empresas",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas ()({nombre,direccion,telefono,correo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3787",
+							"uri": "http://host.docker.internal:4451/empresas/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas\/ ()({nombre,direccion,telefono,correo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2582",
+							"uri": "http://host.docker.internal:4451/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/latest\/meta-data\/ ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2599",
+							"uri": "http://host.docker.internal:4451/metadata/instance",
+							"nodeName": "http:\/\/host.docker.internal:4451\/metadata\/instance ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2609",
+							"uri": "http://host.docker.internal:4451/metadata/v1",
+							"nodeName": "http:\/\/host.docker.internal:4451\/metadata\/v1 ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2551",
+							"uri": "http://host.docker.internal:4451/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/opc\/v1\/instance\/ ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2564",
+							"uri": "http://host.docker.internal:4451/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4451\/opc\/v2\/instance\/ ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2618",
+							"uri": "http://host.docker.internal:4451/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/host.docker.internal:4451\/openstack\/latest\/meta_data.json ()({accion,detalles})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "74",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/verify",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/verify ()({password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:4451/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios ()({nombre_usuario,contrasena_hash,correo})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:4451/clientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/10 ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "98",
+							"uri": "http://host.docker.internal:4451/contratos/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10 ()({cliente_id,titulo,descripcion,fecha_inicio,fecha_fin})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:4451/contratos/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos\/10 ()({cliente_id,titulo,descripcion,fecha_inicio,fecha_fin})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "http://host.docker.internal:4451/empresa-usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresa-usuarios\/10 ()({empresa_id,usuario_id,rol_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "72",
+							"uri": "http://host.docker.internal:4451/empresa-usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresa-usuarios\/10 ()({empresa_id,usuario_id,rol_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://host.docker.internal:4451/empresas/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/empresas\/10 ()({nombre,direccion,telefono,correo})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "138",
+							"uri": "http://host.docker.internal:4451/roles/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/roles\/10 ()({nombre})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10 ()({nombre_usuario,contrasena_hash,correo,rol_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						}
+					],
+					"count": "57",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "25"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "206",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/file/10?password=ZAP",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/file\/10 (password)",
+							"method": "GET",
+							"param": "password",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: pass\npassword"
+						},
+						{
+							"id": "204",
+							"uri": "http://host.docker.internal:4451/public/contratos/token/files?password=ZAP",
+							"nodeName": "http:\/\/host.docker.internal:4451\/public\/contratos\/token\/files (password)",
+							"method": "GET",
+							"param": "password",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: pass\npassword"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains potentially sensitive information. The following string was found via the pattern: pass</p><p>password</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "61"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "54",
+							"uri": "http://host.docker.internal:4451/contratos",
+							"nodeName": "http:\/\/host.docker.internal:4451\/contratos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "ulo\":\"<xsl:value-of select=\\\"system-property('",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\",\"descripcion\":\"\\\"John Doe\\\"\",\"fecha_inicio\":\"1970-01-01T00:00:00.000Z\",\"fecha_fin\":\"1970-01-01T00:00:00.000Z\",\"created_at\"\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!--\",\"descripcion\":\"\\\"John Doe\\\"\",\"fecha_inicio\":\"1970-01-01T00:00:00.000Z\",\"fecha_fin\":\"1970-01-01T00:00:00.000Z\",\"created_at\"\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "18"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "43",
+							"uri": "http://host.docker.internal:4451/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "DELETE ",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://host.docker.internal:4451/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4451\/usuarios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://host.docker.internal:4451/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4451\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "46",
+							"uri": "http://host.docker.internal:4451/clientes",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:4451/clientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4451\/clientes\/10 ()({nombre,correo,telefono,direccion,es_empresa,nombre_banco,numero_cuenta,titular_cuenta})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "PUT ",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "10"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

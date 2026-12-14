@@ -1,0 +1,78 @@
+{
+  "escalones": [
+    {
+      "usuarios": 25,
+      "solicitudes": 2685,
+      "rps": 45.1,
+      "media": 12.0,
+      "p95": 23,
+      "max": 79,
+      "error": 0.0,
+      "codigos": {
+        "200": 2685
+      }
+    },
+    {
+      "usuarios": 50,
+      "solicitudes": 5304,
+      "rps": 89.1,
+      "media": 17.4,
+      "p95": 53,
+      "max": 332,
+      "error": 0.0,
+      "codigos": {
+        "200": 5304
+      }
+    },
+    {
+      "usuarios": 100,
+      "solicitudes": 8275,
+      "rps": 138.2,
+      "media": 165.2,
+      "p95": 479,
+      "max": 1705,
+      "error": 0.0,
+      "codigos": {
+        "200": 8275
+      }
+    },
+    {
+      "usuarios": 200,
+      "solicitudes": 10100,
+      "rps": 169.0,
+      "media": 589.3,
+      "p95": 1513,
+      "max": 2414,
+      "error": 0.0,
+      "codigos": {
+        "200": 10100
+      }
+    },
+    {
+      "usuarios": 400,
+      "solicitudes": 12908,
+      "rps": 213.7,
+      "media": 1222.8,
+      "p95": 3105,
+      "max": 5014,
+      "error": 0.0,
+      "codigos": {
+        "200": 12908
+      }
+    },
+    {
+      "usuarios": 800,
+      "solicitudes": 11846,
+      "rps": 189.1,
+      "media": 3335.0,
+      "p95": 8742,
+      "max": 11383,
+      "error": 0.0,
+      "codigos": {
+        "200": 11846
+      }
+    }
+  ],
+  "capacidad": 100,
+  "quiebre": 200
+}

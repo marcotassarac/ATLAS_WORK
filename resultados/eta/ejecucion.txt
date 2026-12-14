@@ -1,0 +1,3 @@
+Ciclo: ETA · Versión: eta-base · Inicio: 13-12-2026 23:57:51
+Commit: 0256387 · API: http://127.0.0.1:4451 · Frontend: http://127.0.0.1:3351
+Fin: 14-12-2026 00:26:38

@@ -1,0 +1,38 @@
+START Running Jmeter on Mon Dec 14 04:27:32 CET 2026
+JVM_ARGS=-Xmn1310m -Xms5240m -Xmx5240m
+jmeter args=-n -t /plan/estres_atlas_eta.jmx -l /salida/resultados.jtl -j /salida/jmeter.log -e -o /salida/dashboard
+jmeter ALL ARGS=-Dlog4j2.formatMsgNoLookups=true -n -t /plan/estres_atlas_eta.jmx -l /salida/resultados.jtl -j /salida/jmeter.log -e -o /salida/dashboard
+Dec 14, 2026 4:27:34 AM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Creating summariser <summary>
+Created the tree successfully using /plan/estres_atlas_eta.jmx
+Starting standalone test @ December 14, 2026 4:27:35 AM CET (1797218855283)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    798 in 00:00:24 =   33.5/s Avg:    13 Min:     4 Max:   156 Err:     0 (0.00%) Active: 25 Started: 25 Finished: 0
+summary +   1466 in 00:00:30 =   48.9/s Avg:    11 Min:     3 Max:    46 Err:     0 (0.00%) Active: 25 Started: 25 Finished: 0
+summary =   2264 in 00:00:54 =   42.1/s Avg:    12 Min:     3 Max:   156 Err:     0 (0.00%)
+summary +   2007 in 00:00:30 =   66.9/s Avg:    11 Min:     3 Max:    88 Err:     0 (0.00%) Active: 50 Started: 75 Finished: 25
+summary =   4271 in 00:01:24 =   51.0/s Avg:    11 Min:     3 Max:   156 Err:     0 (0.00%)
+summary +   2888 in 00:00:30 =   96.3/s Avg:    19 Min:     3 Max:   332 Err:     0 (0.00%) Active: 50 Started: 75 Finished: 25
+summary =   7159 in 00:01:54 =   62.9/s Avg:    14 Min:     3 Max:   332 Err:     0 (0.00%)
+summary +   3147 in 00:00:30 =  104.9/s Avg:   141 Min:     3 Max:  1705 Err:     0 (0.00%) Active: 100 Started: 175 Finished: 75
+summary =  10306 in 00:02:24 =   71.7/s Avg:    53 Min:     3 Max:  1705 Err:     0 (0.00%)
+summary +   4594 in 00:00:30 =  153.1/s Avg:   157 Min:     3 Max:   593 Err:     0 (0.00%) Active: 100 Started: 175 Finished: 75
+summary =  14900 in 00:02:54 =   85.7/s Avg:    85 Min:     3 Max:  1705 Err:     0 (0.00%)
+summary +   4108 in 00:00:30 =  137.0/s Avg:   475 Min:     3 Max:  2414 Err:     0 (0.00%) Active: 200 Started: 375 Finished: 175
+summary =  19008 in 00:03:24 =   93.3/s Avg:   169 Min:     3 Max:  2414 Err:     0 (0.00%)
+summary +   5704 in 00:00:30 =  190.1/s Avg:   535 Min:     3 Max:  1913 Err:     0 (0.00%) Active: 200 Started: 375 Finished: 175
+summary =  24712 in 00:03:54 =  105.7/s Avg:   254 Min:     3 Max:  2414 Err:     0 (0.00%)
+summary +   5727 in 00:00:30 =  190.9/s Avg:   813 Min:     2 Max:  3686 Err:     0 (0.00%) Active: 400 Started: 775 Finished: 375
+summary =  30439 in 00:04:24 =  115.4/s Avg:   359 Min:     2 Max:  3686 Err:     0 (0.00%)
+summary +   6577 in 00:00:30 =  219.2/s Avg:  1393 Min:     3 Max:  5014 Err:     0 (0.00%) Active: 400 Started: 775 Finished: 375
+summary =  37016 in 00:04:54 =  126.0/s Avg:   543 Min:     2 Max:  5014 Err:     0 (0.00%)
+summary +   5436 in 00:00:30 =  181.2/s Avg:  1992 Min:     3 Max:  9902 Err:     0 (0.00%) Active: 800 Started: 1575 Finished: 775
+summary =  42452 in 00:05:24 =  131.1/s Avg:   728 Min:     2 Max:  9902 Err:     0 (0.00%)
+summary +   5781 in 00:00:30 =  192.6/s Avg:  3612 Min:   328 Max: 11383 Err:     0 (0.00%) Active: 800 Started: 1575 Finished: 775
+summary =  48233 in 00:05:54 =  136.3/s Avg:  1074 Min:     2 Max: 11383 Err:     0 (0.00%)
+summary +   2886 in 00:00:14 =  210.5/s Avg:  3782 Min:   195 Max: 10121 Err:     0 (0.00%) Active: 0 Started: 1575 Finished: 1575
+summary =  51119 in 00:06:08 =  139.1/s Avg:  1227 Min:     2 Max: 11383 Err:     0 (0.00%)
+Tidying up ...    @ December 14, 2026 4:33:43 AM CET (1797219223727)
+... end of run
+END Running Jmeter on Mon Dec 14 04:33:50 CET 2026

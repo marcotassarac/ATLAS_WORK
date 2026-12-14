@@ -1,0 +1,1 @@
+Semgrep hallazgos: 80 {'ERROR': 12, 'WARNING': 66, 'INFO': 2}

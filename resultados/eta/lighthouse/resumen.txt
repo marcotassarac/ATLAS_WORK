@@ -1,0 +1,5 @@
+corrida_1.report.json: LCP 7.48 s · rendimiento 42 · accesibilidad 96 · buenas prácticas 100
+corrida_2.report.json: LCP 7.70 s · rendimiento 46 · accesibilidad 96 · buenas prácticas 100
+corrida_3.report.json: LCP 7.68 s · rendimiento 46 · accesibilidad 96 · buenas prácticas 100
+Mediana LCP (perfil móvil, 4G simulado): 7.68 s · umbral < 2 s: NO CUMPLE
+Mediana puntajes: rendimiento 46 · accesibilidad 96 · buenas prácticas 100

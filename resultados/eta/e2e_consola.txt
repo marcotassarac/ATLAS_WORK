@@ -1,0 +1,16 @@
+CP-01-UI  PASA       2/2  Inicio de sesión del administrador desde la interfaz
+CP-04-UI  FALLA      1/4  La interfaz del editor no ofrece acciones de administración
+CP-07     FALLA      1/5  Accesibilidad WCAG 2.1 AA (adultos mayores)
+CP-08     PASA       9/9  Compatibilidad entre navegadores y diseño responsivo
+CP-13-UI  FALLA      1/2  Cierre de sesión desde la interfaz
+CP-15-UI  FALLA      1/2  XSS almacenado: ejecución en el navegador
+CP-20-UI  FALLA      0/3  Aviso de privacidad y consentimiento en el registro
+CP-09-UI  PASA       3/3  Flujo de registro de usuario y empresa hasta el dashboard
+CP-02-UI  FALLA      1/2  Mensajes de error amigables y ayuda contextual
+CP-11-UI  PASA       2/2  Validación directa en los campos del formulario de clientes
+CP-24-UI  PASA       4/4  Listado de clientes paginado, filtro y confirmación antes de eliminar
+CP-26-UI  PASA       1/1  Estado de cada contrato en la lista de contratos
+CP-28-UI  PASA       2/2  Acceso a un contrato compartido mediante enlace y contraseña
+CP-29-UI  PASA       1/1  Consulta de la auditoría desde la interfaz
+
+Interfaz: 8/14 casos aprobados · salida en C:/Users/marco/Workspace/ATLAS/repo_eft/resultados/eta/e2e

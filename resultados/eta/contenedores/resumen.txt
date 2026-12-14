@@ -1,0 +1,7 @@
+trivy_backend.json: SO alpine 3.21.3 · vulnerabilidades {'HIGH': 73, 'MEDIUM': 64, 'CRITICAL': 5}
+   paquetes con críticas/altas: body-parser, brace-expansion, busybox, busybox-binsh, cross-spawn, glob, ip-address, jws, libcrypto3, libssl3, minimatch, multer, musl, musl-utils, pacote
+trivy_config.json: configuraciones inseguras {'HIGH': 2, 'LOW': 2}
+   - BACKEND/Dockerfile: DS-0002 Image user should not be 'root'
+   - FRONTEND/Dockerfile: DS-0002 Image user should not be 'root'
+trivy_frontend.json: SO alpine 3.24.4 · vulnerabilidades {'HIGH': 3, 'MEDIUM': 1}
+   paquetes con críticas/altas: busybox, busybox-binsh, ssl_client

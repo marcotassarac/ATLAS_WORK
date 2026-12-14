@@ -1,0 +1,514 @@
+{
+  "ciclo": "ETA",
+  "version": "eta-base",
+  "casos": [
+    {
+      "id": "CP-01-UI",
+      "nombre": "Inicio de sesión del administrador desde la interfaz",
+      "requisitos": "RF-1.1",
+      "tipo": "Funcional (interfaz)",
+      "esperado": "El administrador ingresa con sus credenciales y llega al panel principal.",
+      "herramienta": "Playwright 1.x + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "Tras ingresar, la aplicación sale de /login",
+          "ok": true,
+          "obtenido": "Ruta actual: /home",
+          "captura": "capturas/CP-01-UI_panel_admin.png"
+        },
+        {
+          "descripcion": "El menú lateral muestra el módulo Clientes",
+          "ok": true,
+          "obtenido": "Menú visible",
+          "captura": null
+        }
+      ],
+      "inicio": "14-12-2026 00:04:39",
+      "fin": "14-12-2026 00:04:41",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-04-UI",
+      "nombre": "La interfaz del editor no ofrece acciones de administración",
+      "requisitos": "RF-3.2, RB-4, NFR-USAB-3",
+      "tipo": "Seguridad (control de acceso en la interfaz)",
+      "esperado": "Al ingresar como editor no aparecen el módulo Usuarios ni los botones para crear, editar o eliminar.",
+      "herramienta": "Playwright 1.x + Chromium",
+      "estado": "FALLA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "El menú del editor no muestra el módulo Usuarios",
+          "ok": false,
+          "obtenido": "Módulo Usuarios visible: sí · rol que usa la interfaz (localStorage): «null»",
+          "captura": "capturas/CP-04-UI_menu_editor.png"
+        },
+        {
+          "descripcion": "El perfil del editor no se muestra como «Administrador»",
+          "ok": true,
+          "obtenido": "Etiqueta de rol en el perfil: otra",
+          "captura": null
+        },
+        {
+          "descripcion": "En Clientes el editor no ve botones para crear, editar o eliminar",
+          "ok": false,
+          "obtenido": "Botón crear visible: sí · controles de edición/eliminación: 10",
+          "captura": "capturas/CP-04-UI_clientes_editor.png"
+        },
+        {
+          "descripcion": "Al abrir /usuarios directamente, la interfaz indica «No autorizado»",
+          "ok": false,
+          "obtenido": "La pantalla de usuarios se muestra al editor",
+          "captura": "capturas/CP-04-UI_usuarios_editor.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:04:41",
+      "fin": "14-12-2026 00:04:48",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-07",
+      "nombre": "Accesibilidad WCAG 2.1 AA (adultos mayores)",
+      "requisitos": "NFR-USAB-1",
+      "tipo": "Usabilidad / Accesibilidad",
+      "esperado": "axe-core no reporta infracciones críticas ni graves en login, registro y clientes; el botón de ingreso tiene contraste ≥ 4,5:1; el formulario se completa solo con teclado.",
+      "herramienta": "axe-core 4.x + Playwright (Chromium)",
+      "estado": "FALLA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "Pantalla /login: sin infracciones críticas o graves de WCAG 2.1 AA",
+          "ok": false,
+          "obtenido": "1 infracciones (1 críticas/graves): color-contrast [serious, 1]",
+          "captura": "capturas/CP-07_login.png"
+        },
+        {
+          "descripcion": "Pantalla /registro: sin infracciones críticas o graves de WCAG 2.1 AA",
+          "ok": false,
+          "obtenido": "1 infracciones (1 críticas/graves): color-contrast [serious, 1]",
+          "captura": "capturas/CP-07_registro.png"
+        },
+        {
+          "descripcion": "Pantalla /clientes: sin infracciones críticas o graves de WCAG 2.1 AA",
+          "ok": false,
+          "obtenido": "2 infracciones (2 críticas/graves): button-name [critical, 20]; list [serious, 1]",
+          "captura": "capturas/CP-07_clientes.png"
+        },
+        {
+          "descripcion": "El botón «Entrar» tiene contraste de al menos 4,5:1",
+          "ok": false,
+          "obtenido": "Contraste 2.39:1 (texto rgb(255, 255, 255) sobre rgb(75, 188, 127))",
+          "captura": "capturas/CP-07_contraste_boton.png"
+        },
+        {
+          "descripcion": "El inicio de sesión se completa solo con el teclado (Tab y Enter)",
+          "ok": true,
+          "obtenido": "Ingreso correcto usando solo el teclado",
+          "captura": null
+        }
+      ],
+      "inicio": "14-12-2026 00:04:48",
+      "fin": "14-12-2026 00:04:59",
+      "ciclo": "ETA",
+      "version": "eta-base",
+      "axe": {
+        "login": [
+          {
+            "id": "color-contrast",
+            "impacto": "serious",
+            "nodos": 1,
+            "ayuda": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "registro": [
+          {
+            "id": "color-contrast",
+            "impacto": "serious",
+            "nodos": 1,
+            "ayuda": "Elements must meet minimum color contrast ratio thresholds"
+          }
+        ],
+        "clientes": [
+          {
+            "id": "button-name",
+            "impacto": "critical",
+            "nodos": 20,
+            "ayuda": "Buttons must have discernible text"
+          },
+          {
+            "id": "list",
+            "impacto": "serious",
+            "nodos": 1,
+            "ayuda": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CP-08",
+      "nombre": "Compatibilidad entre navegadores y diseño responsivo",
+      "requisitos": "NFR-COMPAT-1, NFR-COMPAT-2",
+      "tipo": "Compatibilidad",
+      "esperado": "En Chromium, Firefox y WebKit (motor de Safari), en escritorio, tablet y móvil (360 px), el login no tiene desborde horizontal y el botón es visible con tamaño táctil mínimo de 44×44 px (WCAG 2.5.5).",
+      "herramienta": "Playwright (Chromium, Firefox, WebKit)",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "Chromium · escritorio (1366×768): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 1366 px / ventana 1366 px · botón visible: sí · botón 336×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_Chromium_escritorio.png"
+        },
+        {
+          "descripcion": "Chromium · tablet (768×1024): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 768 px / ventana 768 px · botón visible: sí · botón 328×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_Chromium_tablet.png"
+        },
+        {
+          "descripcion": "Chromium · movil (360×740): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 360 px / ventana 360 px · botón visible: sí · botón 124×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_Chromium_movil.png"
+        },
+        {
+          "descripcion": "Firefox · escritorio (1366×768): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 1366 px / ventana 1366 px · botón visible: sí · botón 336×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_Firefox_escritorio.png"
+        },
+        {
+          "descripcion": "Firefox · tablet (768×1024): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 768 px / ventana 768 px · botón visible: sí · botón 328×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_Firefox_tablet.png"
+        },
+        {
+          "descripcion": "Firefox · movil (360×740): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 360 px / ventana 360 px · botón visible: sí · botón 124×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_Firefox_movil.png"
+        },
+        {
+          "descripcion": "WebKit · escritorio (1366×768): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 1366 px / ventana 1366 px · botón visible: sí · botón 336×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_WebKit_escritorio.png"
+        },
+        {
+          "descripcion": "WebKit · tablet (768×1024): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 768 px / ventana 768 px · botón visible: sí · botón 328×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_WebKit_tablet.png"
+        },
+        {
+          "descripcion": "WebKit · movil (360×740): sin desborde y con controles utilizables",
+          "ok": true,
+          "obtenido": "scrollWidth 360 px / ventana 360 px · botón visible: sí · botón 124×46 px (mínimo táctil 44×44)",
+          "captura": "capturas/CP-08_WebKit_movil.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:04:59",
+      "fin": "14-12-2026 00:05:19",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-13-UI",
+      "nombre": "Cierre de sesión desde la interfaz",
+      "requisitos": "RF-1.2",
+      "tipo": "Funcional (interfaz) / Seguridad",
+      "esperado": "Al cerrar sesión se vuelve al login, el token desaparece del navegador y el servidor deja de aceptarlo.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "FALLA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "Tras «Cerrar sesión» la aplicación vuelve a /login y borra el token del navegador",
+          "ok": true,
+          "obtenido": "Ruta: /login · token en localStorage: eliminado",
+          "captura": "capturas/CP-13-UI_logout.png"
+        },
+        {
+          "descripcion": "El token usado antes del cierre ya no es aceptado por la API (401)",
+          "ok": false,
+          "obtenido": "HTTP 200",
+          "captura": null
+        }
+      ],
+      "inicio": "14-12-2026 00:05:19",
+      "fin": "14-12-2026 00:05:20",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-15-UI",
+      "nombre": "XSS almacenado: ejecución en el navegador",
+      "requisitos": "NFR-SEG-5",
+      "tipo": "Seguridad",
+      "esperado": "Un nombre de cliente con código HTML/JavaScript no se ejecuta al mostrarse en la lista de clientes.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "FALLA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "La API rechaza el payload (400) o, si lo guarda, queda registrado para la verificación en pantalla",
+          "ok": false,
+          "obtenido": "POST /clientes con payload XSS: HTTP 201",
+          "captura": null
+        },
+        {
+          "descripcion": "Al listar los clientes no se ejecuta ningún script (sin cuadros de alerta)",
+          "ok": true,
+          "obtenido": "No se ejecutó código: React escapa el contenido al mostrarlo",
+          "captura": "capturas/CP-15-UI_lista_clientes.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:05:20",
+      "fin": "14-12-2026 00:05:28",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-20-UI",
+      "nombre": "Aviso de privacidad y consentimiento en el registro",
+      "requisitos": "NFR-SEG-8",
+      "tipo": "Cumplimiento normativo",
+      "esperado": "El registro informa la finalidad del tratamiento, enlaza la política de privacidad y pide aceptar el consentimiento antes de crear la cuenta (Ley 19.628 y Ley 21.719).",
+      "herramienta": "Playwright + Chromium",
+      "estado": "FALLA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "La pantalla de registro informa sobre el tratamiento de datos personales",
+          "ok": false,
+          "obtenido": "No hay aviso de privacidad en la pantalla",
+          "captura": "capturas/CP-20-UI_registro.png"
+        },
+        {
+          "descripcion": "Existe una casilla para aceptar la política de privacidad",
+          "ok": false,
+          "obtenido": "Casillas de verificación: 0",
+          "captura": null
+        },
+        {
+          "descripcion": "La política de privacidad está publicada y cita las leyes 19.628 y 21.719",
+          "ok": false,
+          "obtenido": "/privacidad redirige a /login",
+          "captura": "capturas/CP-20-UI_politica.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:05:28",
+      "fin": "14-12-2026 00:05:30",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-09-UI",
+      "nombre": "Flujo de registro de usuario y empresa hasta el dashboard",
+      "requisitos": "RF-2.1, RF-2.2, RF-2.3, NFR-USAB-2",
+      "tipo": "Funcional (interfaz) / Usabilidad",
+      "esperado": "El registro en dos pasos (usuario y empresa) crea la cuenta; el usuario inicia sesión y ve el dashboard.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "El paso 1 (usuario) avanza al paso 2 (empresa)",
+          "ok": true,
+          "obtenido": "Indicador de progreso en 2 pasos",
+          "captura": "capturas/CP-09-UI_paso1_usuario.png"
+        },
+        {
+          "descripcion": "Al crear la cuenta la aplicación confirma y vuelve al login",
+          "ok": true,
+          "obtenido": "Ruta: /login",
+          "captura": "capturas/CP-09-UI_paso2_empresa.png"
+        },
+        {
+          "descripcion": "El usuario recién registrado inicia sesión y ve su dashboard",
+          "ok": true,
+          "obtenido": "Ruta: /home",
+          "captura": "capturas/CP-09-UI_dashboard.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:05:30",
+      "fin": "14-12-2026 00:05:34",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-02-UI",
+      "nombre": "Mensajes de error amigables y ayuda contextual",
+      "requisitos": "NFR-USAB-3",
+      "tipo": "Usabilidad",
+      "esperado": "Un error de ingreso muestra un mensaje comprensible y sin detalles técnicos; las pantallas ofrecen ayuda contextual.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "FALLA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "El login fallido muestra un mensaje comprensible sin detalles técnicos",
+          "ok": true,
+          "obtenido": "Mensaje comprensible: sí · detalles técnicos: no",
+          "captura": "capturas/CP-02-UI_error_login.png"
+        },
+        {
+          "descripcion": "Los formularios de clientes y contratos ofrecen ayuda contextual (íconos o enlaces de ayuda)",
+          "ok": false,
+          "obtenido": "Elementos de ayuda encontrados: 0",
+          "captura": "capturas/CP-02-UI_formulario_contrato.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:05:34",
+      "fin": "14-12-2026 00:05:41",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-11-UI",
+      "nombre": "Validación directa en los campos del formulario de clientes",
+      "requisitos": "NFR-USAB-4, RF-4.3",
+      "tipo": "Usabilidad / Validación",
+      "esperado": "Al ingresar un correo inválido el campo muestra el error junto al campo y el formulario no se envía.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "El campo correo muestra un mensaje de error al perder el foco",
+          "ok": true,
+          "obtenido": "Mensajes de error visibles: El correo debe tener un formato válido",
+          "captura": "capturas/CP-11-UI_error_correo.png"
+        },
+        {
+          "descripcion": "Con errores, «Guardar» no envía el formulario ni crea el cliente",
+          "ok": true,
+          "obtenido": "Ruta: /clientes/nuevo · clientes antes 12 / después 12",
+          "captura": "capturas/CP-11-UI_guardar_bloqueado.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:05:41",
+      "fin": "14-12-2026 00:05:46",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-24-UI",
+      "nombre": "Listado de clientes paginado, filtro y confirmación antes de eliminar",
+      "requisitos": "RF-4.2",
+      "tipo": "Funcional (interfaz)",
+      "esperado": "La tabla de clientes pagina y permite buscar; eliminar pide confirmación y «Cancelar» conserva el cliente.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "La tabla de clientes muestra controles de paginación",
+          "ok": true,
+          "obtenido": "Controles de paginación: 1",
+          "captura": "capturas/CP-24-UI_tabla_clientes.png"
+        },
+        {
+          "descripcion": "El buscador filtra la tabla por nombre",
+          "ok": true,
+          "obtenido": "Filas tras filtrar: 10 · cliente visible: sí",
+          "captura": "capturas/CP-24-UI_filtro.png"
+        },
+        {
+          "descripcion": "Eliminar abre un diálogo de confirmación",
+          "ok": true,
+          "obtenido": "Diálogo visible con «Cancelar» y «Eliminar»",
+          "captura": "capturas/CP-24-UI_dialogo_confirmacion.png"
+        },
+        {
+          "descripcion": "«Cancelar» conserva el cliente",
+          "ok": true,
+          "obtenido": "El cliente sigue existiendo",
+          "captura": null
+        }
+      ],
+      "inicio": "14-12-2026 00:05:46",
+      "fin": "14-12-2026 00:06:51",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-26-UI",
+      "nombre": "Estado de cada contrato en la lista de contratos",
+      "requisitos": "RF-5.4",
+      "tipo": "Funcional (interfaz)",
+      "esperado": "La lista muestra el estado de cada contrato: vigente/activo, por vencer y vencido/expirado según sus fechas.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "Cada contrato muestra el estado que corresponde a sus fechas",
+          "ok": true,
+          "obtenido": "activo: «…7612031Cliente UI 1797217611997213 nov 20261 jul 2027Vigente» · vence: «…ente UI 1797217611997213 nov 202623 dic 2026Vence en 10 días» · expirado: «…iente UI 179721761199728 nov 20253 dic 2026Vencido (10 días)»",
+          "captura": "capturas/CP-26-UI_estados.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:06:51",
+      "fin": "14-12-2026 00:06:55",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-28-UI",
+      "nombre": "Acceso a un contrato compartido mediante enlace y contraseña",
+      "requisitos": "ERS 2.2, RF-5.2",
+      "tipo": "Funcional (interfaz)",
+      "esperado": "Quien recibe la invitación abre el enlace, ingresa la contraseña y ve la lista de documentos; una contraseña errónea muestra un error.",
+      "herramienta": "Playwright + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "Una contraseña errónea muestra un mensaje de error",
+          "ok": true,
+          "obtenido": "Mensaje de error visible",
+          "captura": "capturas/CP-28-UI_clave_erronea.png"
+        },
+        {
+          "descripcion": "Con la contraseña correcta se muestra la lista de documentos",
+          "ok": true,
+          "obtenido": "documento_ui.pdf visible",
+          "captura": "capturas/CP-28-UI_documentos.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:06:55",
+      "fin": "14-12-2026 00:06:59",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    },
+    {
+      "id": "CP-29-UI",
+      "nombre": "Consulta de la auditoría desde la interfaz",
+      "requisitos": "RF-6.1",
+      "tipo": "Funcional (interfaz)",
+      "esperado": "El administrador abre Auditoría y ve las acciones registradas (por ejemplo LOGIN y creación de clientes).",
+      "herramienta": "Playwright + Chromium",
+      "estado": "PASA",
+      "nota": "",
+      "pasos": [
+        {
+          "descripcion": "La pantalla Auditoría lista acciones registradas (LOGIN, CLIENTES_CREAR)",
+          "ok": true,
+          "obtenido": "LOGIN: sí · CLIENTES_CREAR: sí",
+          "captura": "capturas/CP-29-UI_auditoria.png"
+        }
+      ],
+      "inicio": "14-12-2026 00:06:59",
+      "fin": "14-12-2026 00:07:03",
+      "ciclo": "ETA",
+      "version": "eta-base"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+Semgrep failed to set the safe.directory Git config option. Git commands might fail: Command failed with exit code: 128
+-----
+Command failed with output:
+fatal: not a git repository: /src/C:/Users/marco/Workspace/ATLAS/repo/.git/worktrees/repo_eft
+
+
+Failed to run 'git config --global --add safe.directory *'. Possible reasons:
+
+- the git binary is not available
+- the current working directory is not a git repository
+- the baseline commit is not a parent of the current commit
+    (if you are running through semgrep-app, check if you are setting `SEMGREP_BRANCH` or `SEMGREP_BASELINE_COMMIT` properly)
+- the current working directory is not marked as safe
+    (fix with `git config --global --add safe.directory $(pwd)`)
+
+Try running the command yourself to debug the issue.
+Rule pruebas.semgrep.atlas-contrasena-texto-plano contains an include pattern 'BACKEND/**' that will soon be interpreted as '/BACKEND/**' to comply with the Semgrepignore v2 and Gitignore specifications. To make this pattern permanently unanchored, edit rule pruebas.semgrep.atlas-contrasena-texto-plano and change it to '**/BACKEND/**'. To confirm the anchored behavior and avoid this warning, change it to '/BACKEND/**'.
+Rule pruebas.semgrep.atlas-contrasena-texto-plano contains an include pattern 'BACKEND/**' that will soon be interpreted as '/BACKEND/**' to comply with the Semgrepignore v2 and Gitignore specifications. To make this pattern permanently unanchored, edit rule pruebas.semgrep.atlas-contrasena-texto-plano and change it to '**/BACKEND/**'. To confirm the anchored behavior and avoid this warning, change it to '/BACKEND/**'.
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 94 files tracked by git with 609 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      49      94          Community     601                                                                
+  js               76      59          Custom          8                                                                
+  json              3       9                                                                                           
+  dockerfile        7       2                                                                                           
+  yaml             25       1                                                                                           
+  bash              1       1                                                                                           
+  html              1       1                                                                                           
+                                                                                                                        
+Rule pruebas.semgrep.atlas-contrasena-texto-plano contains an include pattern 'BACKEND/**' that will soon be interpreted as '/BACKEND/**' to comply with the Semgrepignore v2 and Gitignore specifications. To make this pattern permanently unanchored, edit rule pruebas.semgrep.atlas-contrasena-texto-plano and change it to '**/BACKEND/**'. To confirm the anchored behavior and avoid this warning, change it to '/BACKEND/**'.
+Rule pruebas.semgrep.atlas-contrasena-texto-plano contains an include pattern 'BACKEND/**' that will soon be interpreted as '/BACKEND/**' to comply with the Semgrepignore v2 and Gitignore specifications. To make this pattern permanently unanchored, edit rule pruebas.semgrep.atlas-contrasena-texto-plano and change it to '**/BACKEND/**'. To confirm the anchored behavior and avoid this warning, change it to '/BACKEND/**'.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 80 (80 blocking)
+ • Rules run: 161
+ • Targets scanned: 94
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 3
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 161 rules on 94 files: 80 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+📢 Too many findings? Try Semgrep Pro for more powerful queries and less noise.
+   See https://sg.run/false-positives.

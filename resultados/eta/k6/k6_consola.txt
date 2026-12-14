@@ -1,0 +1,11 @@
+Atlas · prueba de carga k6
+API: http://host.docker.internal:4451
+
+Escenario 1 · carga normal (10 usuarios, 1 min) · NFR-PERF-1
+  mediana 9.8 ms · p95 34.3 ms · máx 163.5 ms
+  umbral p95 < 300 ms: CUMPLE
+
+Escenario 2 · 200 usuarios concurrentes (5 min) · NFR-PERF-3
+  mediana 482.0 ms · p95 1141.6 ms · máx 2621.2 ms
+  tasa de error 0.00 % · umbral < 1 %: CUMPLE
+  solicitudes totales: 64459 · tasa 156.9 req/s

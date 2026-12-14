@@ -1,0 +1,8 @@
+Usuarios Solicitudes   req/s  Media ms  p95 ms  Máx ms  Error %
+      25        2685    45.1      12.0      23      79      0.0
+      50        5304    89.1      17.4      53     332      0.0
+     100        8275   138.2     165.2     479    1705      0.0
+     200       10100   169.0     589.3    1513    2414      0.0
+     400       12908   213.7    1222.8    3105    5014      0.0
+     800       11846   189.1    3335.0    8742   11383      0.0
+Capacidad sostenida (error < 1 % y p95 < 1 s): 100 usuarios · punto de quiebre: 200

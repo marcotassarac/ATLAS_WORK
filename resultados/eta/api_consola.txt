@@ -1,0 +1,45 @@
+Atlas · suite EFT · Ciclo ETA · versión eta-base · API http://127.0.0.1:4451
+CP-01   PASA       5/5 pasos  Inicio de sesión exitoso con credenciales válidas
+CP-02   PASA       4/4 pasos  Rechazo de credenciales inválidas sin enumeración de usuarios
+CP-13   FALLA      1/3 pasos  Cierre de sesión y revocación del token
+CP-21   FALLA      2/4 pasos  Bloqueo temporal tras 5 intentos fallidos (15 minutos)
+CP-22   FALLA      0/3 pasos  Renovación de sesión mediante refresh token
+CP-09   FALLA      3/5 pasos  Registro de usuario y creación de empresa
+CP-23   FALLA      1/6 pasos  Política de contraseñas (12 caracteres, mayúscula, minúscula, número y símbolo)
+CP-10   FALLA      4/6 pasos  Gestión de usuarios y roles de la empresa
+CP-04   FALLA      2/8 pasos  Rol editor de solo lectura
+CP-11   FALLA      5/8 pasos  Validación de campos de clientes en el servidor
+CP-06   FALLA      5/6 pasos  Edición y eliminación lógica de clientes con auditoría
+CP-24   FALLA      1/3 pasos  Listado de clientes con paginación y filtro por nombre
+CP-12   FALLA      4/9 pasos  Contratos con múltiples documentos (PDF, DOC, PPT, JPG, PNG)
+CP-25   FALLA      0/2 pasos  Documentos en almacenamiento interno referenciado en la base
+CP-26   FALLA      2/4 pasos  Estado del contrato calculado según fechas (activo, vence, expirado)
+CP-27   PASA       3/3 pasos  Subida y descarga de documentos en 10 segundos o menos
+CP-28   PASA       8/8 pasos  Compartir documentos de un contrato mediante invitación con contraseña
+CP-29   FALLA      9/12 pasos  Auditoría de acciones críticas (clientes, contratos, usuarios, subida y descarga)
+CP-03   FALLA      0/3 pasos  Contraseñas almacenadas con hash bcrypt
+CP-14   FALLA      1/5 pasos  Cifrado en tránsito (TLS/HSTS) y cifrado en reposo de datos bancarios
+CP-15   FALLA      2/6 pasos  Protección de entradas: inyección SQL, XSS y errores sin detalles internos
+CP-30   FALLA      1/3 pasos  Protección CSRF en operaciones que modifican datos
+CP-16   PASA       3/3 pasos  Respaldo y restauración de la base de datos
+CP-20   FALLA      0/2 pasos  Cumplimiento normativo en el registro (Ley 19.628 y Ley 21.719)
+SEG-01  FALLA      17/42 pasos  Autenticación obligatoria en todos los endpoints no públicos
+SEG-02  FALLA      3/12 pasos  Aislamiento entre empresas (multiempresa / IDOR)
+SEG-03  FALLA      0/5 pasos  Escalamiento de privilegios
+SEG-04  FALLA      1/3 pasos  Protección contra fuerza bruta en el inicio de sesión
+SEG-05  FALLA      0/4 pasos  Divulgación de información técnica
+SEG-06  FALLA      1/5 pasos  Integridad y confidencialidad del registro de auditoría
+SEG-07  FALLA      0/2 pasos  Política CORS restringida
+SEG-08  FALLA      0/2 pasos  Cabeceras de seguridad HTTP en el frontend y la API
+SEG-09  FALLA      5/6 pasos  Manipulación del token JWT
+SEG-10  FALLA      1/4 pasos  Los logs no registran contraseñas ni tokens
+SEG-11  FALLA      0/4 pasos  Ejecución de contenedores con mínimo privilegio y base no expuesta
+SEG-12  FALLA      0/9 pasos  Explotación de rutas sin autenticación (impacto real)
+SEG-13  FALLA      1/4 pasos  Seguridad del enlace compartido con contraseña
+SEG-14  FALLA      13/16 pasos  Validación en el servidor para todos los endpoints de escritura
+CP-33   FALLA      4/5 pasos  Documentación Swagger/OpenAPI y cobertura de endpoints críticos
+CP-32   FALLA      3/4 pasos  Disponibilidad: healthcheck, reinicio automático y continuidad del servicio
+CP-35   FALLA      0/2 pasos  Mantenimiento: migraciones versionadas y procedimiento de actualización
+CP-05   PASA       3/3 pasos  Tiempo de respuesta de operaciones CRUD
+
+Resultado: 6/42 casos aprobados · 118/253 verificaciones · salida en C:/Users/marco/Workspace/ATLAS/repo_eft/resultados/eta/api
